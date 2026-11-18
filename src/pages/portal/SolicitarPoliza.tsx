@@ -19,6 +19,8 @@ interface CoverageRequest {
     locationType: string;
   };
   patient: {
+    /** Id del paciente YA guardado en Wellezy HUB (vacío = ninguno seleccionado). Es el único dato que viaja a la solicitud. */
+    id: string;
     fullName: string;
     documentType: string;
     documentNumber: string;
@@ -39,7 +41,7 @@ interface CoverageRequest {
 const initialData: CoverageRequest = {
   coverageType: 'basica',
   procedure: { pricingCategory: '', name: '', scheduledDate: '', scheduledTime: '', locationType: '' },
-  patient: { fullName: '', documentType: '', documentNumber: '' },
+  patient: { id: '', fullName: '', documentType: '', documentNumber: '' },
   professional: { id: '' },
   payment: { method: null },
   consents: { dataTreatment: false, informationAccuracy: false }
@@ -91,7 +93,12 @@ interface ProcedureOption {
   id: string;
   name: string;
   category: string;
+  /** 'global' = catálogo de BMQ; 'private' = creado por la afiliación activa. */
+  scope?: 'global' | 'private';
 }
+
+/** Valor reservado del selector para abrir el alta de un procedimiento nuevo (nunca se envía al backend). */
+const ADD_PROCEDURE_VALUE = '__add_procedure__';
 
 /** Paciente devuelto por GET /patients. */
 interface PatientMatch {
@@ -147,7 +154,7 @@ function PatientSearch({ affiliationId, onSelect }: { affiliationId?: string; on
 
   return (
     <div ref={containerRef} className="relative bg-white/5 p-4 border border-white/10 mb-8">
-      <h4 className="text-xs tracking-widest text-bmq-gold mb-3 uppercase">Buscar Paciente Existente</h4>
+      <h4 className="text-xs tracking-widest text-bmq-gold mb-3 uppercase">Buscar paciente existente</h4>
       <input
         type="text"
         value={query}
@@ -164,7 +171,7 @@ function PatientSearch({ affiliationId, onSelect }: { affiliationId?: string; on
           {loading && <li className="px-4 py-3 text-sm text-bmq-ivory/50 font-light">Buscando...</li>}
           {!loading && results.length === 0 && (
             <li className="px-4 py-3 text-sm text-bmq-ivory/50 font-light">
-              No hay pacientes que coincidan. Diligencie los datos abajo y se guardará como paciente nuevo.
+              No hay pacientes que coincidan. Si es un paciente nuevo, use «Crear paciente».
             </li>
           )}
           {!loading &&
@@ -307,7 +314,52 @@ export function SolicitarPoliza() {
   // Catálogo de procedimientos de la categoría elegida (GET /procedures).
   const [procedureOptions, setProcedureOptions] = useState<ProcedureOption[]>([]);
   const [proceduresLoading, setProceduresLoading] = useState(false);
+  // Alta de un procedimiento nuevo (privado de la afiliación activa). El selector conserva su valor mientras tanto.
+  const [addingProcedure, setAddingProcedure] = useState(false);
+  const [newProcedureName, setNewProcedureName] = useState('');
+  const [procedureError, setProcedureError] = useState('');
+  const [isCreatingProcedure, setIsCreatingProcedure] = useState(false);
+
+  const cancelAddProcedure = () => {
+    setAddingProcedure(false);
+    setNewProcedureName('');
+    setProcedureError('');
+  };
+
+  const handleCreateProcedure = async () => {
+    // Evita altas duplicadas por doble clic mientras la petición está en curso.
+    if (isCreatingProcedure) return;
+    const name = newProcedureName.trim().replace(/\s+/g, ' ');
+    if (name.length < 3) {
+      setProcedureError('Escriba al menos 3 caracteres.');
+      return;
+    }
+    if (!formData.procedure.pricingCategory) return;
+
+    setIsCreatingProcedure(true);
+    setProcedureError('');
+    try {
+      // La afiliación la determina el backend a partir de la sesión; solo se envían categoría y nombre.
+      const res = await postJson<{ data: ProcedureOption }>('/procedures', {
+        category: formData.procedure.pricingCategory,
+        name,
+      });
+      const created = res.data;
+      // Si ya existía (global o propio) el backend devuelve el existente: se reutiliza sin duplicar en la lista.
+      setProcedureOptions((prev) => (prev.some((p) => p.id === created.id) ? prev : [...prev, created]));
+      updateNestedField('procedure', 'name', created.name);
+      cancelAddProcedure();
+    } catch (err) {
+      setProcedureError(err instanceof Error ? err.message : 'No se pudo agregar el procedimiento.');
+    } finally {
+      setIsCreatingProcedure(false);
+    }
+  };
   useEffect(() => {
+    // Un cambio de categoría descarta un alta a medias.
+    setAddingProcedure(false);
+    setNewProcedureName('');
+    setProcedureError('');
     if (!previewCategory) {
       setProcedureOptions([]);
       return;
@@ -345,6 +397,99 @@ export function SolicitarPoliza() {
     }
   };
 
+  // --- Paciente: seleccionar uno existente o crearlo explícitamente en Wellezy HUB ---
+  // formData.patient guarda SOLO al paciente ya persistido en HUB (con su id); el borrador del formulario es aparte.
+  const emptyPatientDraft = { fullName: '', documentType: '', documentNumber: '' };
+  const [creatingPatient, setCreatingPatient] = useState(false);
+  const [patientDraft, setPatientDraft] = useState(emptyPatientDraft);
+  const [patientDraftErrors, setPatientDraftErrors] = useState<Record<string, boolean>>({});
+  const [patientError, setPatientError] = useState('');
+  const [isCreatingPatient, setIsCreatingPatient] = useState(false);
+  // Afiliación vigente: una respuesta tardía de una afiliación anterior nunca debe seleccionar su paciente.
+  const affiliationRef = useRef<string | undefined>(activeAffiliation?.id);
+
+  const selectPatient = (p: { id: string; full_name: string; document_type: string; document_number: string }) => {
+    setFormData((prev) => ({
+      ...prev,
+      patient: { id: p.id, fullName: p.full_name, documentType: p.document_type, documentNumber: p.document_number },
+    }));
+    setErrors((prev) => ({ ...prev, 'patient.id': false }));
+  };
+
+  const clearSelectedPatient = () => {
+    setFormData((prev) => ({ ...prev, patient: { ...initialData.patient } }));
+  };
+
+  const cancelCreatePatient = () => {
+    if (isCreatingPatient) return;
+    setCreatingPatient(false);
+    setPatientDraft(emptyPatientDraft);
+    setPatientDraftErrors({});
+    setPatientError('');
+  };
+
+  // Un cambio de afiliación invalida la selección y cualquier alta a medias: los pacientes pertenecen a la afiliación.
+  const activeAffiliationId = activeAffiliation?.id;
+  useEffect(() => {
+    affiliationRef.current = activeAffiliationId;
+    setIsCreatingPatient(false);
+    setFormData((prev) => (prev.patient.id ? { ...prev, patient: { ...initialData.patient } } : prev));
+    setCreatingPatient(false);
+    setPatientDraft({ fullName: '', documentType: '', documentNumber: '' });
+    setPatientDraftErrors({});
+    setPatientError('');
+  }, [activeAffiliationId]);
+
+  const handleCreatePatient = async () => {
+    // Evita altas duplicadas por doble clic mientras la petición está en curso.
+    if (isCreatingPatient) return;
+    const fullName = patientDraft.fullName.trim().replace(/\s+/g, ' ');
+    const documentNumber = patientDraft.documentNumber.trim();
+    const draftErrors: Record<string, boolean> = {};
+    if (!fullName) draftErrors.fullName = true;
+    if (!patientDraft.documentType) draftErrors.documentType = true;
+    if (!documentNumber) draftErrors.documentNumber = true;
+    setPatientDraftErrors(draftErrors);
+    if (Object.keys(draftErrors).length > 0) {
+      setPatientError('Complete nombre, tipo y número de documento.');
+      return;
+    }
+    if (!activeAffiliationId) {
+      setPatientError('Seleccione la afiliación con la que opera antes de crear pacientes.');
+      return;
+    }
+
+    const requestedAffiliationId = activeAffiliationId;
+    setIsCreatingPatient(true);
+    setPatientError('');
+    try {
+      const parts = fullName.split(' ');
+      // HUB valida la afiliación contra la sesión y es idempotente por (afiliación, documento):
+      // un reintento o un paciente ya existente devuelve el registro guardado sin duplicarlo ni sobrescribirlo.
+      const res = await postJson<{ data: PatientMatch }>('/patients', {
+        affiliation_id: requestedAffiliationId,
+        first_name: parts[0],
+        last_name: parts.slice(1).join(' ') || '.',
+        document_type: patientDraft.documentType,
+        document_number: documentNumber,
+      });
+      // Solo se considera creado si HUB devolvió el paciente persistido (con id).
+      if (!res?.data?.id) throw new Error('Wellezy HUB no confirmó el guardado del paciente. Intente de nuevo.');
+      // La afiliación cambió mientras se guardaba: se descarta la respuesta (el paciente queda en su afiliación original).
+      if (affiliationRef.current !== requestedAffiliationId) return;
+      selectPatient(res.data);
+      setCreatingPatient(false);
+      setPatientDraft(emptyPatientDraft);
+      setPatientDraftErrors({});
+    } catch (err) {
+      if (affiliationRef.current !== requestedAffiliationId) return;
+      // Los datos escritos se conservan para reintentar; el paciente NO se muestra como creado.
+      setPatientError(err instanceof Error ? err.message : 'No fue posible guardar el paciente. Intente de nuevo.');
+    } finally {
+      if (affiliationRef.current === requestedAffiliationId) setIsCreatingPatient(false);
+    }
+  };
+
   const getAnticipationWarning = () => {
     if (!formData.procedure.scheduledDate || !formData.procedure.scheduledTime) return null;
     const roomEntryAt = new Date(`${formData.procedure.scheduledDate}T${formData.procedure.scheduledTime}:00`);
@@ -372,7 +517,12 @@ export function SolicitarPoliza() {
     if (currentStep === 1) { // Procedimiento
       ['pricingCategory', 'name', 'scheduledDate', 'scheduledTime', 'locationType'].forEach(f => checkRequired('procedure', f));
     } else if (currentStep === 2) { // Paciente
-      ['fullName', 'documentType', 'documentNumber'].forEach(f => checkRequired('patient', f));
+      // Debe haber un paciente ya guardado en HUB (seleccionado o recién creado); el formulario de alta no cuenta.
+      checkRequired('patient', 'id');
+      if (creatingPatient) {
+        newErrors['patient.id'] = true;
+        isValid = false;
+      }
       // Institución: el profesional tratante es obligatorio y debe venir de la lista del backend.
       if (isInstitution && !professionals.some((p) => p.id === formData.professional.id)) {
         newErrors['professional.id'] = true;
@@ -421,24 +571,12 @@ export function SolicitarPoliza() {
         const affiliationId = activeAffiliation?.id;
         if (!affiliationId) throw new Error('No hay una afiliación activa.');
         
-        const fullNameParts = formData.patient.fullName.trim().split(' ');
-        const firstName = fullNameParts[0] || '';
-        const lastName = fullNameParts.slice(1).join(' ') || '.';
-        
-        // 1. Create or Find Patient
-        const patientResult = await postJson<{data: any}>('/patients', {
-          affiliation_id: affiliationId,
-          first_name: firstName,
-          last_name: lastName,
-          document_type: formData.patient.documentType,
-          document_number: formData.patient.documentNumber,
-        });
-        const patientResponse = patientResult.data;
-        
-        // 2. Submit Coverage Request
+        if (!formData.patient.id) throw new Error('Seleccione o cree un paciente antes de enviar.');
+
+        // El paciente ya está guardado en HUB (paso Paciente): aquí solo se envía su id, nunca sus datos personales.
         const coverageResult = await postJson<{data: any}>('/coverage-requests', {
           affiliation_id: affiliationId,
-          patient_id: patientResponse.id,
+          patient_id: formData.patient.id,
           procedure_category: formData.procedure.pricingCategory,
           procedure_name: formData.procedure.name,
           location: formData.procedure.locationType,
@@ -577,12 +715,48 @@ export function SolicitarPoliza() {
                       {label: PRICING_CATEGORIES.estetica.label, value: 'estetica'}
                     ]} 
                   />
-                  <Select
-                    label="Nombre del procedimiento" required error={errors['procedure.name']} value={formData.procedure.name}
-                    disabled={!formData.procedure.pricingCategory || proceduresLoading}
-                    onChange={(e: any) => updateNestedField('procedure', 'name', e.target.value)}
-                    options={procedureOptions.map((p) => ({ label: p.name, value: p.name }))}
-                  />
+                  {addingProcedure ? (
+                    <div className="flex flex-col mb-8">
+                      <Input
+                        label="Nuevo procedimiento" required error={!!procedureError} value={newProcedureName}
+                        maxLength={150} autoFocus placeholder="Nombre del procedimiento"
+                        disabled={isCreatingProcedure}
+                        onChange={(e: any) => { setNewProcedureName(e.target.value); setProcedureError(''); }}
+                        onKeyDown={(e: any) => { if (e.key === 'Enter') { e.preventDefault(); handleCreateProcedure(); } }}
+                      />
+                      {procedureError && <p role="alert" className="text-xs text-red-400 -mt-6 mb-4">{procedureError}</p>}
+                      <div className="flex gap-4 -mt-4">
+                        <button
+                          type="button" onClick={handleCreateProcedure} disabled={isCreatingProcedure}
+                          className="text-xs tracking-[0.2em] uppercase text-bmq-gold border border-bmq-gold/50 px-4 py-2 hover:bg-bmq-gold/10 transition-colors disabled:opacity-50"
+                        >
+                          {isCreatingProcedure ? 'Guardando...' : 'Agregar'}
+                        </button>
+                        <button
+                          type="button" onClick={cancelAddProcedure} disabled={isCreatingProcedure}
+                          className="text-xs tracking-[0.2em] uppercase text-bmq-ivory/50 hover:text-bmq-ivory transition-colors disabled:opacity-50"
+                        >
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <Select
+                      label="Nombre del procedimiento" required error={errors['procedure.name']} value={formData.procedure.name}
+                      disabled={!formData.procedure.pricingCategory || proceduresLoading}
+                      onChange={(e: any) => {
+                        if (e.target.value === ADD_PROCEDURE_VALUE) {
+                          setAddingProcedure(true);
+                          return;
+                        }
+                        updateNestedField('procedure', 'name', e.target.value);
+                      }}
+                      options={[
+                        ...procedureOptions.map((p) => ({ label: p.name, value: p.name })),
+                        { label: '+ Agregar procedimiento', value: ADD_PROCEDURE_VALUE },
+                      ]}
+                    />
+                  )}
                   <Select label="Lugar (Clínica/Consultorio)" required error={errors['procedure.locationType']} value={formData.procedure.locationType} onChange={(e: any) => updateNestedField('procedure', 'locationType', e.target.value)} options={LOCATION_OPTIONS} />
                   <div className="col-span-1 md:col-span-2 mt-4"><hr className="border-white/10 mb-8" /></div>
                   
@@ -609,28 +783,76 @@ export function SolicitarPoliza() {
               <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                 <h1 className="font-serif text-3xl lg:text-5xl mb-8">Datos del paciente</h1>
                 
-                <PatientSearch
-                  affiliationId={activeAffiliation?.id}
-                  onSelect={(p) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      patient: { fullName: p.full_name, documentType: p.document_type, documentNumber: p.document_number },
-                    }));
-                    setErrors((prev) => ({ ...prev, 'patient.fullName': false, 'patient.documentType': false, 'patient.documentNumber': false }));
-                  }}
-                />
-
-                <div className="bg-bmq-blue/10 border-l border-bmq-blue p-6 mb-12">
+                <div className="bg-bmq-blue/10 border-l border-bmq-blue p-6 mb-8">
                   <p className="text-sm text-bmq-ivory/80 font-light leading-relaxed">
                     La privacidad es fundamental. Solicitamos únicamente la identificación básica del paciente para asociarlo a la cobertura. <strong className="font-medium text-bmq-ivory">No requerimos ni solicitamos historia clínica o información médica.</strong>
                   </p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-                  <Input label="Nombre completo" required error={errors['patient.fullName']} value={formData.patient.fullName} onChange={(e: any) => updateNestedField('patient', 'fullName', e.target.value)} />
-                  <div className="grid grid-cols-2 gap-x-4">
-                    <Select label="Tipo doc." required error={errors['patient.documentType']} value={formData.patient.documentType} onChange={(e: any) => updateNestedField('patient', 'documentType', e.target.value)} options={[{label: 'CC', value: 'cc'}, {label: 'CE', value: 'ce'}, {label: 'TI', value: 'ti'}, {label: 'Pasaporte', value: 'pasaporte'}]} />
-                    <Input label="Número doc." required error={errors['patient.documentNumber']} value={formData.patient.documentNumber} onChange={(e: any) => updateNestedField('patient', 'documentNumber', e.target.value)} />
+
+                {/* Paciente seleccionado (ya guardado en HUB) */}
+                {formData.patient.id ? (
+                  <div className="border border-bmq-gold/40 bg-bmq-gold/5 p-5 mb-8 flex items-center justify-between gap-4" role="status">
+                    <div>
+                      <span className="block text-[0.65rem] tracking-[0.2em] uppercase text-bmq-gold mb-1">Paciente seleccionado</span>
+                      <span className="font-serif text-lg text-bmq-ivory">{formData.patient.fullName}</span>
+                      <span className="block text-xs text-bmq-ivory/60 uppercase mt-1">{formData.patient.documentType} {formData.patient.documentNumber}</span>
+                    </div>
+                    <button type="button" onClick={clearSelectedPatient} className="text-xs tracking-[0.2em] uppercase text-bmq-ivory/50 hover:text-bmq-ivory transition-colors shrink-0">
+                      Cambiar
+                    </button>
                   </div>
+                ) : (
+                  <p className={`text-sm font-light mb-8 ${errors['patient.id'] ? 'text-red-400' : 'text-bmq-ivory/50'}`}>
+                    {errors['patient.id'] && creatingPatient
+                      ? 'Guarde el paciente con «Guardar paciente» o cancele el formulario.'
+                      : 'Seleccione un paciente existente o cree uno nuevo para continuar.'}
+                  </p>
+                )}
+
+                {/* A. Buscar y seleccionar */}
+                <PatientSearch affiliationId={activeAffiliation?.id} onSelect={selectPatient} />
+
+                {/* B. Crear paciente (acción explícita; se guarda en Wellezy HUB al confirmar) */}
+                <div className="mb-12">
+                  {!creatingPatient ? (
+                    <button
+                      type="button"
+                      onClick={() => { setPatientError(''); setCreatingPatient(true); }}
+                      className="text-xs tracking-[0.2em] uppercase text-bmq-gold border border-bmq-gold/50 px-4 py-2 hover:bg-bmq-gold/10 transition-colors"
+                    >
+                      + Crear paciente
+                    </button>
+                  ) : (
+                    <div className="border border-white/10 bg-white/5 p-6">
+                      <h4 className="text-xs tracking-widest text-bmq-gold mb-6 uppercase">Crear paciente</h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+                        <Input label="Nombre completo" required error={patientDraftErrors.fullName} value={patientDraft.fullName} disabled={isCreatingPatient} onChange={(e: any) => setPatientDraft((d) => ({ ...d, fullName: e.target.value }))} />
+                        <div className="grid grid-cols-2 gap-x-4">
+                          <Select label="Tipo doc." required error={patientDraftErrors.documentType} value={patientDraft.documentType} disabled={isCreatingPatient} onChange={(e: any) => setPatientDraft((d) => ({ ...d, documentType: e.target.value }))} options={[{label: 'CC', value: 'cc'}, {label: 'CE', value: 'ce'}, {label: 'TI', value: 'ti'}, {label: 'Pasaporte', value: 'pasaporte'}]} />
+                          <Input label="Número doc." required error={patientDraftErrors.documentNumber} value={patientDraft.documentNumber} disabled={isCreatingPatient} onChange={(e: any) => setPatientDraft((d) => ({ ...d, documentNumber: e.target.value }))} />
+                        </div>
+                      </div>
+                      {patientError && <p className="text-xs text-red-400 mb-4" role="alert">{patientError}</p>}
+                      <div className="flex items-center gap-4">
+                        <button
+                          type="button"
+                          onClick={handleCreatePatient}
+                          disabled={isCreatingPatient}
+                          className="text-xs tracking-[0.2em] uppercase text-bmq-gold border border-bmq-gold/50 px-4 py-2 hover:bg-bmq-gold/10 transition-colors disabled:opacity-50"
+                        >
+                          {isCreatingPatient ? 'Guardando...' : 'Guardar paciente'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={cancelCreatePatient}
+                          disabled={isCreatingPatient}
+                          className="text-xs tracking-[0.2em] uppercase text-bmq-ivory/50 hover:text-bmq-ivory transition-colors disabled:opacity-50"
+                        >
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {isInstitution && (

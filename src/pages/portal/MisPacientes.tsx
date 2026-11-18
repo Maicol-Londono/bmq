@@ -10,6 +10,10 @@ export function MisPacientes() {
   const [patients, setPatients] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  // La fuente de verdad es Wellezy HUB: tras guardar siempre se vuelve a consultar el listado.
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [notice, setNotice] = useState('');
 
   // Modal form state
   const [showModal, setShowModal] = useState(false);
@@ -25,6 +29,7 @@ export function MisPacientes() {
   const fetchPatients = async () => {
     if (!activeAffiliation) return;
     setLoading(true);
+    setError('');
     try {
       const result = await getJson<{data: any[]}>(`/patients?affiliation_id=${activeAffiliation.id}`);
       setPatients(result.data);
@@ -41,19 +46,40 @@ export function MisPacientes() {
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!activeAffiliation) return;
+    // Evita el doble clic y los reenvíos mientras la petición está en curso.
+    if (saving) return;
+    if (!activeAffiliation) {
+      setFormError('Selecciona la afiliación con la que operas antes de registrar pacientes.');
+      return;
+    }
+    setSaving(true);
+    setFormError('');
     try {
-      await postJson('/patients', {
+      const knownIds = new Set(patients.map((p) => p.id));
+      // La afiliación es la activa de la sesión; el backend la valida contra el token (no confía en este valor).
+      const result = await postJson<{ data: { id: string } }>('/patients', {
         affiliation_id: activeAffiliation.id,
-        ...formData
+        ...formData,
+        first_name: formData.first_name.trim(),
+        last_name: formData.last_name.trim(),
+        document_number: formData.document_number.trim(),
       });
+      // HUB devuelve el paciente existente (sin modificarlo) si el documento ya estaba registrado en esta afiliación.
+      setNotice(
+        knownIds.has(result.data.id)
+          ? 'Este paciente ya estaba registrado en tu afiliación. Se conservaron sus datos.'
+          : 'Paciente guardado en Wellezy HUB.',
+      );
       setShowModal(false);
       setFormData({
         first_name: '', last_name: '', document_type: 'CC', document_number: '', email: '', phone: ''
       });
-      fetchPatients();
+      await fetchPatients();
     } catch (err: any) {
-      alert(err.message || 'Error al crear paciente');
+      // Se muestra dentro del formulario y los datos escritos se conservan para reintentar sin perderlos.
+      setFormError(err?.message || 'No fue posible guardar el paciente. Intenta de nuevo.');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -65,7 +91,7 @@ export function MisPacientes() {
           <p className="text-sm font-light text-bmq-ivory/60">GestiÃ³n de pacientes para tu afiliaciÃ³n activa ({activeAffiliation?.name}).</p>
         </div>
         <button 
-          onClick={() => setShowModal(true)}
+          onClick={() => { setNotice(''); setFormError(''); setShowModal(true); }}
           className="bg-bmq-ivory text-bmq-black px-6 py-3 text-xs tracking-[0.2em] font-medium flex items-center hover:bg-white transition-colors"
         >
           <UserPlus size={16} className="mr-3" />
@@ -76,6 +102,12 @@ export function MisPacientes() {
       {error && (
         <div className="bg-red-500/10 border border-red-500 text-red-500 p-4 mb-8 text-sm">
           {error}
+        </div>
+      )}
+
+      {notice && (
+        <div className="bg-bmq-gold/10 border border-bmq-gold text-bmq-gold p-4 mb-8 text-sm" role="status">
+          {notice}
         </div>
       )}
 
@@ -108,7 +140,7 @@ export function MisPacientes() {
                     <td className="p-6 text-bmq-ivory/60">
                       {patient.email || 'Sin correo'} <br/> {patient.phone || 'Sin telÃ©fono'}
                     </td>
-                    <td className="p-6 text-bmq-ivory/60">{new Date(patient.created_at).toLocaleDateString()}</td>
+                    <td className="p-6 text-bmq-ivory/60">{patient.created_at ? new Date(patient.created_at).toLocaleDateString() : '—'}</td>
                     <td className="p-6 text-right">
                       <Link to={`/portal/solicitar-poliza`} className="text-bmq-gold hover:text-white transition-colors text-xs tracking-widest uppercase flex items-center justify-end w-full">
                         <ArrowRight size={14} className="mr-2" /> NUEVA PÃ“LIZA
@@ -126,6 +158,11 @@ export function MisPacientes() {
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
           <div className="bg-bmq-charcoal border border-white/10 w-full max-w-xl p-8">
             <h3 className="font-serif text-2xl text-bmq-ivory mb-6">Crear Paciente</h3>
+            {formError && (
+              <div className="bg-red-500/10 border border-red-500 text-red-500 p-3 mb-4 text-sm" role="alert">
+                {formError}
+              </div>
+            )}
             <form onSubmit={handleCreate} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -158,8 +195,8 @@ export function MisPacientes() {
                 </div>
               </div>
               <div className="flex justify-end space-x-4 mt-8">
-                <button type="button" onClick={() => setShowModal(false)} className="px-6 py-3 text-xs tracking-[0.2em] text-bmq-ivory/50 hover:text-bmq-ivory">CANCELAR</button>
-                <button type="submit" className="bg-bmq-gold text-bmq-black px-6 py-3 text-xs tracking-[0.2em] font-medium hover:bg-white transition-colors">GUARDAR PACIENTE</button>
+                <button type="button" disabled={saving} onClick={() => { setShowModal(false); setFormError(''); }} className="px-6 py-3 text-xs tracking-[0.2em] text-bmq-ivory/50 hover:text-bmq-ivory disabled:opacity-40">CANCELAR</button>
+                <button type="submit" disabled={saving} className="bg-bmq-gold text-bmq-black px-6 py-3 text-xs tracking-[0.2em] font-medium hover:bg-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed">{saving ? 'GUARDANDO...' : 'GUARDAR PACIENTE'}</button>
               </div>
             </form>
           </div>

@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { FileText, Download } from 'lucide-react';
+import { FileText, Download, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { getJson, openPolicyPdf, type BmqPolicy } from '../../lib/api';
@@ -20,11 +20,36 @@ function policyCode(item: BmqPolicy): string {
     ?? 'Sin código';
 }
 
+/** Minúsculas y sin tildes, para búsquedas tolerantes. */
+function normalize(text: string): string {
+  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
 export function MisPolizas() {
   const { activeAffiliation } = useAuth();
   const [data, setData] = useState<BmqPolicy[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+
+  // Estados presentes en los datos (valor técnico → etiqueta legible).
+  const statusOptions = useMemo(() => {
+    const map = new Map<string, string>();
+    data.forEach((p) => map.set(p.status, p.status_label || p.status));
+    return Array.from(map, ([value, label]) => ({ value, label }));
+  }, [data]);
+
+  const filtered = useMemo(() => {
+    const q = normalize(search.trim());
+    return data.filter((p) => {
+      if (statusFilter !== 'all' && p.status !== statusFilter) return false;
+      if (!q) return true;
+      const r = p.coverage_request;
+      return [policyCode(p), r?.request_code, r?.patient_name, r?.patient_document]
+        .some((v) => v && normalize(String(v)).includes(q));
+    });
+  }, [data, search, statusFilter]);
 
   useEffect(() => {
     let cancelled = false;
@@ -34,7 +59,7 @@ export function MisPolizas() {
       setLoading(true);
       setError('');
       try {
-        const result = await getJson<{data: BmqPolicy[]}>(`/policies?affiliation_id=${activeAffiliation.id}`);
+        const result = await getJson<{data: BmqPolicy[]}>(`/policies?affiliation_id=${activeAffiliation.id}&include_requests=1`);
         if (!cancelled) {
           setData(result.data);
         }
@@ -69,6 +94,29 @@ export function MisPolizas() {
         </div>
       )}
 
+      <div className="flex flex-col sm:flex-row gap-4 mb-6">
+        <div className="relative flex-1">
+          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-bmq-ivory/40" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar por nombre, cédula o identificador"
+            className="w-full bg-bmq-charcoal border border-white/10 text-bmq-ivory text-sm font-light pl-11 pr-4 py-3 focus:outline-none focus:border-bmq-gold placeholder:text-bmq-ivory/40"
+          />
+        </div>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="bg-bmq-charcoal border border-white/10 text-bmq-ivory text-sm font-light px-4 py-3 focus:outline-none focus:border-bmq-gold sm:w-56"
+        >
+          <option value="all">Todos los estados</option>
+          {statusOptions.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+      </div>
+
       {loading ? (
         <div className="text-bmq-ivory/60 text-sm">Cargando solicitudes...</div>
       ) : (
@@ -86,17 +134,17 @@ export function MisPolizas() {
               </tr>
             </thead>
             <tbody>
-              {data.length === 0 ? (
+              {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="p-6 text-center text-bmq-ivory/50 text-sm">
-                    No tienes solicitudes registradas.
+                    {data.length === 0 ? 'No tienes solicitudes registradas.' : 'Ninguna solicitud coincide con la búsqueda.'}
                   </td>
                 </tr>
               ) : (
-                data.map((item) => {
+                filtered.map((item) => {
                   const request = item.coverage_request;
                   return (
-                  <tr key={item.id} className="border-b border-white/5 hover:bg-white/5 transition-colors text-sm font-light">
+                  <tr key={item.id ?? request?.id} className="border-b border-white/5 hover:bg-white/5 transition-colors text-sm font-light">
                     <td className="p-6 font-medium text-bmq-ivory">
                       {policyCode(item)}
                     </td>
@@ -109,10 +157,10 @@ export function MisPolizas() {
                     </td>
                     <td className="p-6 text-right">
                       {/* El certificado histórico se conserva aunque la póliza esté anulada. */}
-                      {item.has_pdf ? (
+                      {item.id && item.has_pdf ? (
                         <button
                           type="button"
-                          onClick={() => openPolicyPdf(item.id).catch((e) => alert(e instanceof Error ? e.message : 'No se pudo abrir el PDF.'))}
+                          onClick={() => openPolicyPdf(item.id as string).catch((e) => alert(e instanceof Error ? e.message : 'No se pudo abrir el PDF.'))}
                           className="text-bmq-blue hover:text-white transition-colors text-xs tracking-widest uppercase flex items-center justify-end w-full mb-2"
                         >
                           <Download size={14} className="mr-2" /> VER PDF
@@ -126,9 +174,13 @@ export function MisPolizas() {
                           <FileText size={14} className="mr-2" /> PDF en generación
                         </span>
                       ) : null}
-                      <Link to={`/portal/polizas/${item.id}`} className="text-bmq-ivory/50 hover:text-white transition-colors text-xs tracking-widest uppercase flex items-center justify-end w-full">
-                        <FileText size={14} className="mr-2" /> VER
-                      </Link>
+                      {item.id ? (
+                        <Link to={`/portal/polizas/${item.id}`} className="text-bmq-ivory/50 hover:text-white transition-colors text-xs tracking-widest uppercase flex items-center justify-end w-full">
+                          <FileText size={14} className="mr-2" /> VER
+                        </Link>
+                      ) : (
+                        <span className="text-bmq-ivory/40 text-xs tracking-widest uppercase">Sin póliza aún</span>
+                      )}
                     </td>
                   </tr>
                   );

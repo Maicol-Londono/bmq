@@ -15,7 +15,8 @@ export const TOKEN_STORAGE_KEY = 'bmq_token';
  * `id` es el id de la póliza; el de la solicitud de origen va en `coverage_request.id`.
  */
 export interface BmqPolicy {
-  id: string;
+  /** null cuando la solicitud aún no tiene póliza emitida (listado con include_requests=1). */
+  id: string | null;
   status: string;
   status_label: string;
   issued_at: string | null;
@@ -27,6 +28,8 @@ export interface BmqPolicy {
     id: string;
     request_code: string | null;
     patient_name: string | null;
+    /** Cédula del paciente; el backend debe incluirla en BmqPolicyResource para poder buscar por ella. */
+    patient_document?: string | null;
     procedure_name: string | null;
     procedure_category_label: string | null;
     coverage_type_label: string | null;

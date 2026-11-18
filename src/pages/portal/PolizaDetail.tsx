@@ -90,10 +90,10 @@ export function PolizaDetail() {
             </span>
 
             {/* El certificado histórico se conserva aunque la póliza esté anulada. */}
-            {data.has_pdf ? (
+            {data.id && data.has_pdf ? (
               <button
                 type="button"
-                onClick={() => openPolicyPdf(data.id).catch((e) => alert(e instanceof Error ? e.message : 'No se pudo abrir el PDF.'))}
+                onClick={() => openPolicyPdf(data.id as string).catch((e) => alert(e instanceof Error ? e.message : 'No se pudo abrir el PDF.'))}
                 className="flex items-center text-xs tracking-widest uppercase bg-bmq-blue hover:bg-bmq-blue/80 text-white px-6 py-3 transition-colors"
               >
                 <Download size={16} className="mr-2" /> VER PDF
