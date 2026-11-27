@@ -1,0 +1,13 @@
+.git
+.gitignore
+node_modules
+dist
+dist-staging
+.env
+.env.*
+*.local
+*.log
+Dockerfile*
+compose*.yaml
+compose*.yml
+nginx.conf.pre-*

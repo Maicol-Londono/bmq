@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Builds y artefactos temporales
+dist-staging/
+
+# Configuración temporal de pruebas
+compose.test.yaml
+
+# Respaldos locales de configuración
+nginx.conf.pre-*
