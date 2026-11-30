@@ -389,7 +389,7 @@ export function Nosotros() {
               
               <span className="text-white/10 mx-6 md:mt-4">+</span>
               <span className="flex flex-col items-center text-bmq-gold">
-                <span className="text-[9px] text-bmq-gold/50 mb-2">Y PARA BMQ+</span>
+                <span className="text-[9px] text-bmq-gold/50 mb-2">Y PARA BMQ+ (PLUS)</span>
                 <span className="border-b border-bmq-gold/30 pb-1">RESPALDO</span>
               </span>
             </div>
@@ -516,7 +516,7 @@ export function Nosotros() {
               transition={{ duration: 0.8, delay: 0.1 }}
               className="text-center"
             >
-              <h3 className="font-serif text-2xl text-bmq-blue mb-4">BMQ</h3>
+              <h3 className="font-serif text-2xl text-bmq-blue mb-4">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
               <p className="text-[14px] text-bmq-ivory/60 font-light leading-relaxed max-w-[240px] mx-auto">
                 Protección jurídica especializada.
               </p>
@@ -532,7 +532,7 @@ export function Nosotros() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-center"
             >
-              <h3 className="font-serif text-2xl text-bmq-gold flex items-center justify-center mb-4">BMQ<span className="text-lg ml-0.5">+</span></h3>
+              <h3 className="font-serif text-2xl text-bmq-gold flex items-center justify-center mb-4">BMQ<span className="text-lg ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></h3>
               <p className="text-[14px] text-bmq-ivory/60 font-light leading-relaxed max-w-[240px] mx-auto">
                 Protección jurídica + respaldo económico.
               </p>

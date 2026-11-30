@@ -626,7 +626,7 @@ export function Procedimientos() {
               <div className="flex flex-col md:flex-row justify-center space-y-12 md:space-y-0 md:space-x-16 mb-16">
                 
                 <div className="text-center">
-                  <h3 className="font-serif text-2xl text-bmq-blue mb-4">BMQ</h3>
+                  <h3 className="font-serif text-2xl text-bmq-blue mb-4">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
                   <p className="text-[14px] text-bmq-charcoal/70 font-normal leading-relaxed max-w-[240px] mx-auto">
                     Protección jurídica especializada.
                   </p>
@@ -636,7 +636,7 @@ export function Procedimientos() {
                 <div className="md:hidden w-16 h-[1px] bg-bmq-black/10 mx-auto"></div>
 
                 <div className="text-center">
-                  <h3 className="font-serif text-2xl text-bmq-gold flex items-center justify-center mb-4">BMQ<span className="text-lg ml-0.5">+</span></h3>
+                  <h3 className="font-serif text-2xl text-bmq-gold flex items-center justify-center mb-4">BMQ<span className="text-lg ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></h3>
                   <p className="text-[14px] text-bmq-charcoal/70 font-normal leading-relaxed max-w-[240px] mx-auto">
                     Protección jurídica + respaldo económico.
                   </p>

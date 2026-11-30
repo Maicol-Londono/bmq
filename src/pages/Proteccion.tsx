@@ -398,7 +398,7 @@ export function Proteccion() {
               transition={{ duration: 0.8 }}
               className="border border-white/10 p-10 lg:p-16 hover:border-bmq-ivory/30 transition-colors duration-500"
             >
-              <h3 className="font-serif text-3xl text-bmq-ivory mb-2">BMQ</h3>
+              <h3 className="font-serif text-3xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-8">PROTECCIÓN JURÍDICA</span>
               <p className="text-[16px] text-bmq-ivory/70 font-light leading-relaxed">
                 Asesoría, acompañamiento y defensa jurídica especializada para el
@@ -414,7 +414,7 @@ export function Proteccion() {
               className="border border-bmq-gold/30 p-10 lg:p-16 hover:border-bmq-gold transition-colors duration-500 relative"
             >
               <div className="absolute top-8 right-8 w-1.5 h-1.5 bg-bmq-gold rounded-full"></div>
-              <h3 className="font-serif text-3xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-xl ml-0.5">+</span></h3>
+              <h3 className="font-serif text-3xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-xl ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></h3>
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-gold/50 block mb-8">PROTECCIÓN JURÍDICA + RESPALDO</span>
               <p className="text-[16px] text-bmq-ivory/70 font-light leading-relaxed mb-6">
                 El esquema de protección jurídica acompañado de un componente de

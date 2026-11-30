@@ -517,7 +517,7 @@ export function CoberturasBasica() {
       <section className="py-24 lg:py-32 bg-bmq-ivory text-bmq-black border-t border-bmq-black/5">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="max-w-3xl mx-auto border border-bmq-black/10 p-10 md:p-16">
-            <h3 className="font-serif text-3xl text-bmq-black mb-2">BMQ</h3>
+            <h3 className="font-serif text-3xl text-bmq-black mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
             <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-charcoal/50 block mb-2">COBERTURA BÁSICA</span>
             <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-blue font-medium block mb-10">PROTECCIÓN JURÍDICA</span>
             

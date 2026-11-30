@@ -28,6 +28,7 @@ export function Header() {
     { name: 'PROCEDIMIENTOS', href: '/procedimientos' },
     { name: 'NOSOTROS', href: '/nosotros' },
     { name: 'CONTACTO', href: '/contacto' },
+    { name: 'POLÍTICA DE DATOS', href: '/politica-tratamiento-datos' },
   ];
 
   return (
@@ -50,7 +51,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center space-x-8">
+        <nav className="hidden xl:flex items-center space-x-8">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 
@@ -78,7 +79,7 @@ export function Header() {
 
         {/* Mobile Toggle */}
         <button 
-          className="lg:hidden text-bmq-ivory"
+          className="xl:hidden text-bmq-ivory"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -92,7 +93,7 @@ export function Header() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-bmq-charcoal border-b border-white/5 py-6 px-6 shadow-2xl lg:hidden"
+            className="absolute top-full left-0 right-0 bg-bmq-charcoal border-b border-white/5 py-6 px-6 shadow-2xl xl:hidden"
           >
             <nav className="flex flex-col space-y-6">
               {navLinks.map((link) => (

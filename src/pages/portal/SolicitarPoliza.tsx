@@ -678,7 +678,7 @@ export function SolicitarPoliza() {
                     }`}
                   >
                     {formData.coverageType === 'basica' && <div className="absolute top-6 right-6 w-2 h-2 rounded-full bg-bmq-ivory" />}
-                    <h3 className="font-serif text-3xl text-bmq-ivory mb-2">BMQ</h3>
+                    <h3 className="font-serif text-3xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
                     <span className="text-[0.65rem] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-6">Garantía Básica</span>
                     <p className="text-sm text-bmq-ivory/70 font-light leading-relaxed mb-4">
                       Protección jurídica, asesoría preventiva y representación ante controversias.
@@ -692,7 +692,7 @@ export function SolicitarPoliza() {
                     }`}
                   >
                     {formData.coverageType === 'plus' && <div className="absolute top-6 right-6 w-2 h-2 rounded-full bg-bmq-gold" />}
-                    <h3 className="font-serif text-3xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-xl ml-0.5">+</span></h3>
+                    <h3 className="font-serif text-3xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-xl ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></h3>
                     <span className="text-[0.65rem] tracking-[0.2em] uppercase text-bmq-gold/50 block mb-6">Garantía Plus</span>
                     <p className="text-sm text-bmq-ivory/70 font-light leading-relaxed mb-4">
                       Toda la protección jurídica, adicionando respaldo económico ante una eventual condena.
@@ -973,7 +973,7 @@ export function SolicitarPoliza() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="font-serif text-2xl">{formData.coverageType === 'plus' ? 'BMQ+ (Garantía Plus)' : 'BMQ (Garantía Básica)'}</p>
+                        <p className="font-serif text-2xl">{formData.coverageType === 'plus' ? 'BMQ+ (Plus)' : 'BMQ (Básica)'}</p>
                         <span className="text-xs text-bmq-ivory/50 uppercase mt-2 block">
                           {user?.paymentMode === 'immediate' ? 'Pago por Emisión' : user?.paymentMode === 'balance' ? 'Bolsa de Saldo' : 'Pago Posterior'}
                         </span>

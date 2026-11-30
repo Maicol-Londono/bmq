@@ -28,7 +28,7 @@ export function ProtectionLevelsSection() {
           >
             <div className="absolute top-0 left-0 w-full h-[1px] bg-bmq-blue/0 group-hover:bg-bmq-blue transition-colors duration-500"></div>
             
-            <h3 className="font-serif text-3xl text-bmq-ivory mb-2">BMQ</h3>
+            <h3 className="font-serif text-3xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
             <span className="text-[0.65rem] tracking-[0.2em] text-bmq-ivory/50 uppercase block mb-12">Protección Jurídica</span>
             
             <p className="text-sm text-bmq-ivory/70 font-light leading-relaxed mb-16 flex-grow">
@@ -51,7 +51,7 @@ export function ProtectionLevelsSection() {
             <div className="absolute top-0 left-0 w-full h-[1px] bg-bmq-gold/0 group-hover:bg-bmq-gold transition-colors duration-500"></div>
             
             <h3 className="font-serif text-3xl text-bmq-gold mb-2 flex items-center">
-              BMQ<span className="text-2xl ml-1">+</span>
+              BMQ<span className="text-2xl ml-1">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span>
             </h3>
             <span className="text-[0.65rem] tracking-[0.2em] text-bmq-gold/70 uppercase block mb-12">Protección Jurídica + Respaldo</span>
             

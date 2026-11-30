@@ -509,7 +509,7 @@ export function CoberturasPlus() {
                 transition={{ duration: 0.8 }}
                 className="border-l border-bmq-gold/50 pl-8"
               >
-                <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-6">BMQ+ — CATEGORÍA</span>
+                <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-6">BMQ+ (PLUS) — CATEGORÍA</span>
                 <h3 className="text-[14px] tracking-[0.1em] font-medium uppercase text-bmq-ivory mb-8 leading-loose min-h-[60px]">
                   CIRUGÍA / CIRUJANOS /<br />CLÍNICAS / IPS
                 </h3>
@@ -526,7 +526,7 @@ export function CoberturasPlus() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="border-l border-bmq-gold/50 pl-8"
               >
-                <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-6">BMQ+ — CATEGORÍA</span>
+                <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-6">BMQ+ (PLUS) — CATEGORÍA</span>
                 <h3 className="text-[14px] tracking-[0.1em] font-medium uppercase text-bmq-ivory mb-8 leading-loose min-h-[60px]">
                   PROCEDIMIENTOS ESTÉTICOS /<br />ÁCIDO HIALURÓNICO
                 </h3>
@@ -567,7 +567,7 @@ export function CoberturasPlus() {
               <div className="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-12 mb-12">
                 
                 <div className="flex flex-col items-center">
-                  <span className="font-serif text-2xl text-bmq-ivory/50 mb-2">BMQ</span>
+                  <span className="font-serif text-2xl text-bmq-ivory/50 mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></span>
                   <span className="text-[10px] tracking-[0.2em] font-medium text-bmq-blue border-b border-bmq-blue/20 pb-1 uppercase">PROTECCIÓN JURÍDICA</span>
                 </div>
 
@@ -575,7 +575,7 @@ export function CoberturasPlus() {
                 <div className="md:hidden w-12 h-[1px] bg-white/10"></div>
 
                 <div className="flex flex-col items-center">
-                  <span className="font-serif text-2xl text-bmq-gold flex items-center mb-2">BMQ<span className="text-lg ml-0.5">+</span></span>
+                  <span className="font-serif text-2xl text-bmq-gold flex items-center mb-2">BMQ<span className="text-lg ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></span>
                   <div className="flex flex-col items-center text-[10px] tracking-[0.2em] font-medium text-bmq-gold uppercase space-y-1">
                     <span>PROTECCIÓN JURÍDICA</span>
                     <span className="text-bmq-gold/50">+</span>
@@ -607,7 +607,7 @@ export function CoberturasPlus() {
           <div className="max-w-3xl mx-auto border border-bmq-gold/30 p-10 md:p-16 relative bg-white">
             <div className="absolute top-0 right-0 w-3 h-3 bg-bmq-gold"></div>
             
-            <h3 className="font-serif text-3xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-2xl ml-0.5">+</span></h3>
+            <h3 className="font-serif text-3xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-2xl ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></h3>
             <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-charcoal/50 block mb-10">COBERTURA PLUS</span>
             
             <ul className="space-y-6 border-t border-bmq-black/10 pt-10">

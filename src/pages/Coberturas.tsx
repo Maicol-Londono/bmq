@@ -76,10 +76,10 @@ export function Coberturas() {
             <div className="hidden md:grid grid-cols-12 gap-4 border-b-2 border-bmq-black mb-8 pb-4">
               <div className="col-span-6"></div>
               <div className="col-span-3 text-center">
-                <span className="font-serif text-3xl text-bmq-blue block mb-1">BMQ</span>
+                <span className="font-serif text-3xl text-bmq-blue block mb-1">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></span>
               </div>
               <div className="col-span-3 text-center">
-                <span className="font-serif text-3xl text-bmq-gold block mb-1 flex items-center justify-center">BMQ<span className="text-xl ml-0.5">+</span></span>
+                <span className="font-serif text-3xl text-bmq-gold block mb-1 flex items-center justify-center">BMQ<span className="text-xl ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></span>
               </div>
             </div>
 
@@ -87,10 +87,10 @@ export function Coberturas() {
             <div className="md:hidden flex justify-between items-end border-b-2 border-bmq-black mb-8 pb-4">
               <div className="w-1/2"></div>
               <div className="w-1/4 text-center">
-                <span className="font-serif text-xl text-bmq-blue">BMQ</span>
+                <span className="font-serif text-xl text-bmq-blue">BMQ<span className="block text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></span>
               </div>
               <div className="w-1/4 text-center">
-                <span className="font-serif text-xl text-bmq-gold flex items-center justify-center">BMQ+</span>
+                <span className="font-serif text-xl text-bmq-gold flex items-center justify-center">BMQ+<span className="block text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></span>
               </div>
             </div>
 
@@ -113,7 +113,7 @@ export function Coberturas() {
                   
                   {/* BMQ Column */}
                   <div className="col-span-6 md:col-span-3 flex items-center md:justify-center">
-                    <span className="md:hidden text-[10px] tracking-widest text-bmq-charcoal/50 mr-4">BMQ</span>
+                    <span className="md:hidden text-[10px] tracking-widest text-bmq-charcoal/50 mr-4">BMQ (Básica)</span>
                     {feature.bmq === true ? (
                       <Check size={18} className="text-bmq-blue" />
                     ) : (
@@ -123,7 +123,7 @@ export function Coberturas() {
                   
                   {/* BMQ+ Column */}
                   <div className="col-span-6 md:col-span-3 flex items-center justify-end md:justify-center">
-                    <span className="md:hidden text-[10px] tracking-widest text-bmq-charcoal/50 mr-4">BMQ+</span>
+                    <span className="md:hidden text-[10px] tracking-widest text-bmq-charcoal/50 mr-4">BMQ+ (Plus)</span>
                     {feature.plus === true ? (
                       <Check size={18} className="text-bmq-gold" />
                     ) : (
@@ -173,7 +173,7 @@ export function Coberturas() {
               transition={{ duration: 0.8 }}
               className="border-l border-bmq-blue/30 pl-8 lg:pl-12 py-4"
             >
-              <h3 className="font-serif text-4xl text-bmq-ivory mb-2">BMQ</h3>
+              <h3 className="font-serif text-4xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-6">PROTECCIÓN JURÍDICA</span>
               <p className="text-[17px] text-bmq-ivory/70 font-light leading-relaxed">
                 Asesoría, acompañamiento y defensa jurídica especializada para el
@@ -189,7 +189,7 @@ export function Coberturas() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="border-l border-bmq-gold/50 pl-8 lg:pl-12 py-4 relative"
             >
-              <h3 className="font-serif text-4xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-2xl ml-0.5">+</span></h3>
+              <h3 className="font-serif text-4xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-2xl ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></h3>
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-gold/60 block mb-6">PROTECCIÓN JURÍDICA + RESPALDO</span>
               <p className="text-[17px] text-bmq-ivory/70 font-light leading-relaxed">
                 La misma estructura de protección jurídica, acompañada de un
@@ -327,7 +327,7 @@ export function Coberturas() {
               transition={{ duration: 0.8 }}
               className="border border-white/10 p-10 lg:p-16 flex flex-col items-start hover:border-bmq-ivory/30 transition-colors duration-500"
             >
-              <h3 className="font-serif text-3xl md:text-4xl text-bmq-ivory mb-2">BMQ</h3>
+              <h3 className="font-serif text-3xl md:text-4xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-10">PROTECCIÓN JURÍDICA</span>
               <p className="text-[16px] text-bmq-ivory/70 font-light leading-relaxed mb-16 flex-1">
                 Conozca en detalle el alcance de la Cobertura Básica.
@@ -346,7 +346,7 @@ export function Coberturas() {
               className="border border-bmq-gold/30 p-10 lg:p-16 flex flex-col items-start hover:border-bmq-gold transition-colors duration-500 relative"
             >
               <div className="absolute top-8 right-8 w-1.5 h-1.5 bg-bmq-gold rounded-full"></div>
-              <h3 className="font-serif text-3xl md:text-4xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-xl md:text-2xl ml-0.5">+</span></h3>
+              <h3 className="font-serif text-3xl md:text-4xl text-bmq-gold mb-2 flex items-center">BMQ<span className="text-xl md:text-2xl ml-0.5">+</span><span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Plus)</span></h3>
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-gold/50 block mb-10">PROTECCIÓN JURÍDICA + RESPALDO</span>
               <p className="text-[16px] text-bmq-ivory/70 font-light leading-relaxed mb-16 flex-1">
                 Conozca en detalle la Cobertura Plus y su componente de respaldo
