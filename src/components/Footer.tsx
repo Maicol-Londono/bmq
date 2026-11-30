@@ -40,11 +40,10 @@ function TikTokIcon() {
 }
 
 export function Footer() {
-  // TODO: reemplazar por los perfiles oficiales de BMQ (hoy apuntan a la página principal de cada red).
   const socials = [
-    { name: 'Facebook', href: 'https://www.facebook.com/', Icon: FacebookIcon },
-    { name: 'Instagram', href: 'https://www.instagram.com/', Icon: InstagramIcon },
-    { name: 'TikTok', href: 'https://www.tiktok.com/', Icon: TikTokIcon },
+    { name: 'Facebook', href: 'https://www.facebook.com/share/1JTotVC8UK/?mibextid=wwXIfr', Icon: FacebookIcon },
+    { name: 'Instagram', href: 'https://www.instagram.com/blindajemedicoquirurgico?jplx=cWFpY3p6enNyZjRw&utm_source=qr', Icon: InstagramIcon },
+    { name: 'TikTok', href: 'https://www.tiktok.com/@blindajemedico?_r=1&_t=ZS-9BqS1fO83RV', Icon: TikTokIcon },
   ];
 
   const legal = [
