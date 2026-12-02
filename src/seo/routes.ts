@@ -33,7 +33,7 @@ export interface RouteSeo {
 export const PUBLIC_ROUTES: RouteSeo[] = [
   {
     path: '/',
-    title: 'Cobertura Jurídica para Médicos | Blindaje Médico Quirúrgico',
+    title: 'Defensa legal para médicos. Blindaje médico quirúrgico',
     description:
       'Protección jurídica especializada para médicos y profesionales de la salud en Colombia: prevención, defensa y, con BMQ+, respaldo económico según condiciones.',
     breadcrumb: 'Inicio',
