@@ -28,7 +28,7 @@ export function Header() {
     { name: 'PROCEDIMIENTOS', href: '/procedimientos' },
     { name: 'NOSOTROS', href: '/nosotros' },
     { name: 'CONTACTO', href: '/contacto' },
-    { name: 'POLÍTICA DE DATOS', href: '/politica-tratamiento-datos' },
+    { name: 'POLÍTICA DE DATOS', href: '/politica-de-tratamiento-de-datos' },
   ];
 
   return (
@@ -61,7 +61,7 @@ export function Header() {
               }`}
             >
               {link.name}
-              <span className={`absolute -bottom-1 left-0 h-[1px] bg-bmq-blue transition-all duration-300 ${
+              <span className={`absolute -bottom-1 left-0 h-[1px] bg-bmq-gold transition-all duration-300 ${
                 pathname === link.href ? 'w-full' : 'w-0 group-hover:w-full'
               }`}></span>
             </Link>

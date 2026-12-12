@@ -101,12 +101,12 @@ export function RiskSection() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group flex flex-col md:flex-row py-12 md:py-16 border-b border-bmq-black/10 relative overflow-hidden"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-bmq-blue/[0.02] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[1.5s] ease-in-out z-0 pointer-events-none"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-bmq-gold/[0.02] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-[1.5s] ease-in-out z-0 pointer-events-none"></div>
               
               <div className="md:w-2/5 flex flex-col mb-8 md:mb-0 relative z-10 md:pr-8">
                 <div className="flex items-center mb-4">
-                  <span className="text-[13px] md:text-[14px] text-bmq-charcoal/40 font-serif w-8 mr-4 group-hover:text-bmq-blue transition-colors duration-300">{dim.num}</span>
-                  <span className="h-[1px] w-6 bg-bmq-black/10 mr-6 group-hover:w-12 group-hover:bg-bmq-blue transition-all duration-500"></span>
+                  <span className="text-[13px] md:text-[14px] text-bmq-charcoal/40 font-serif w-8 mr-4 group-hover:text-bmq-gold transition-colors duration-300">{dim.num}</span>
+                  <span className="h-[1px] w-6 bg-bmq-black/10 mr-6 group-hover:w-12 group-hover:bg-bmq-gold transition-all duration-500"></span>
                   <h3 className="text-[16px] md:text-[18px] tracking-[0.2em] font-medium text-bmq-black uppercase group-hover:translate-x-2 transition-transform duration-500">
                     {dim.title}
                   </h3>
@@ -175,8 +175,8 @@ export function RiskSection() {
                   <div className="absolute left-3 top-8 bottom-[-3rem] w-[1px] bg-bmq-black/10 md:hidden z-0"></div>
                 )}
                 
-                <div className="w-6 h-6 rounded-full bg-bmq-ivory border border-bmq-black/20 flex items-center justify-center mr-6 md:mr-0 md:mb-6 group-hover:border-bmq-blue group-hover:scale-110 transition-all duration-500 z-10">
-                  <div className="w-1.5 h-1.5 rounded-full bg-bmq-black/40 group-hover:bg-bmq-blue transition-colors duration-500"></div>
+                <div className="w-6 h-6 rounded-full bg-bmq-ivory border border-bmq-black/20 flex items-center justify-center mr-6 md:mr-0 md:mb-6 group-hover:border-bmq-gold group-hover:scale-110 transition-all duration-500 z-10">
+                  <div className="w-1.5 h-1.5 rounded-full bg-bmq-black/40 group-hover:bg-bmq-gold transition-colors duration-500"></div>
                 </div>
                 
                 <span className="text-[10px] md:text-[11px] tracking-[0.2em] font-medium text-bmq-black/60 uppercase group-hover:text-bmq-black transition-colors duration-300">
@@ -203,7 +203,7 @@ export function RiskSection() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.3 }}
-            className="text-[13px] tracking-[0.3em] uppercase font-medium text-bmq-blue mb-20"
+            className="text-[13px] tracking-[0.3em] uppercase font-medium text-bmq-gold mb-20"
           >
             ES TODO LO QUE PUEDE OCURRIR ANTES, DURANTE Y DESPUÉS.
           </motion.p>

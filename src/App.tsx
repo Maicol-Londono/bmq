@@ -48,7 +48,9 @@ export default function App() {
             <Route path="coberturas/plus" element={<CoberturasPlus />} />
             <Route path="nosotros" element={<Nosotros />} />
             <Route path="contacto" element={<Contacto />} />
-            <Route path="politica-tratamiento-datos" element={<PoliticaTratamientoDatos />} />
+            <Route path="politica-de-tratamiento-de-datos" element={<PoliticaTratamientoDatos />} />
+            {/* Dirección anterior: en producción nginx responde 301 antes de cargar la app */}
+            <Route path="politica-tratamiento-datos" element={<Navigate to="/politica-de-tratamiento-de-datos" replace />} />
             <Route path="aviso-de-privacidad" element={<AvisoPrivacidad />} />
             <Route path="autorizacion-tratamiento-datos" element={<AutorizacionTratamientoDatos />} />
             <Route path="solicitar-cobertura" element={<SolicitarCoberturaRedirect />} />

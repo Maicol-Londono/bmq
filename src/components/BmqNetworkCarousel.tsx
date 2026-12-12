@@ -131,7 +131,7 @@ export function BmqNetworkCarousel({
               <div className="absolute top-1/2 -translate-y-1/2 left-4 md:left-8 z-10 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <button 
                   onClick={handlePrev}
-                  className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-bmq-black/80 border border-white/10 flex items-center justify-center text-bmq-ivory hover:text-bmq-blue hover:border-bmq-blue/30 transition-all backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bmq-blue focus-visible:opacity-100"
+                  className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-bmq-black/80 border border-white/10 flex items-center justify-center text-bmq-ivory hover:text-bmq-gold hover:border-bmq-gold/30 transition-all backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bmq-gold focus-visible:opacity-100"
                   aria-label="Anterior"
                 >
                   <ArrowLeft size={18} strokeWidth={1.5} />
@@ -141,7 +141,7 @@ export function BmqNetworkCarousel({
               <div className="absolute top-1/2 -translate-y-1/2 right-4 md:right-8 z-10 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <button 
                   onClick={handleNext}
-                  className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-bmq-black/80 border border-white/10 flex items-center justify-center text-bmq-ivory hover:text-bmq-blue hover:border-bmq-blue/30 transition-all backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bmq-blue focus-visible:opacity-100"
+                  className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-bmq-black/80 border border-white/10 flex items-center justify-center text-bmq-ivory hover:text-bmq-gold hover:border-bmq-gold/30 transition-all backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bmq-gold focus-visible:opacity-100"
                   aria-label="Siguiente"
                 >
                   <ArrowRight size={18} strokeWidth={1.5} />

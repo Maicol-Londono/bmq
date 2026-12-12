@@ -8,7 +8,7 @@ export function Proteccion() {
       
       {/* 1. HERO (NEGRO) */}
       <section className="pt-32 pb-24 lg:pt-48 lg:pb-32 bg-bmq-black text-bmq-ivory relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-bmq-blue/5 via-transparent to-transparent pointer-events-none"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-bmq-gold/5 via-transparent to-transparent pointer-events-none"></div>
         <div className="container mx-auto px-6 lg:px-12 relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -107,7 +107,7 @@ export function Proteccion() {
                 transition={{ duration: 0.8 }}
               >
                 <div className="flex items-center mb-8">
-                  <span className="font-serif text-3xl text-bmq-blue/20 mr-4">01</span>
+                  <span className="font-serif text-3xl text-bmq-gold/20 mr-4">01</span>
                   <h3 className="text-xl tracking-[0.2em] font-medium text-bmq-black uppercase">PREVENCIÓN</h3>
                 </div>
                 <p className="text-[13px] tracking-widest text-bmq-charcoal/50 uppercase mb-10 border-b border-bmq-black/5 pb-4">Antes del conflicto.</p>
@@ -120,7 +120,7 @@ export function Proteccion() {
                     'Estructuración documental relacionada con la atención.'
                   ].map((item, i) => (
                     <li key={i} className="flex items-start">
-                      <span className="w-1.5 h-1.5 rounded-full bg-bmq-blue/40 mt-2 mr-4 flex-shrink-0"></span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-bmq-gold/40 mt-2 mr-4 flex-shrink-0"></span>
                       <span className="text-[16px] text-bmq-charcoal/80 font-light leading-relaxed">{item}</span>
                     </li>
                   ))}
@@ -134,7 +134,7 @@ export function Proteccion() {
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
                 <div className="flex items-center mb-8">
-                  <span className="font-serif text-3xl text-bmq-blue/20 mr-4">02</span>
+                  <span className="font-serif text-3xl text-bmq-gold/20 mr-4">02</span>
                   <h3 className="text-xl tracking-[0.2em] font-medium text-bmq-black uppercase">DEFENSA</h3>
                 </div>
                 <p className="text-[13px] tracking-widest text-bmq-charcoal/50 uppercase mb-10 border-b border-bmq-black/5 pb-4">Cuando la situación escala.</p>
@@ -269,8 +269,8 @@ export function Proteccion() {
                     <div className="lg:hidden absolute left-3 top-8 bottom-[-3rem] w-[1px] bg-white/10 z-0"></div>
                   )}
 
-                  <div className={`w-6 h-6 rounded-full border flex items-center justify-center mr-6 lg:mr-0 lg:mb-6 transition-all duration-500 z-10 ${idx >= 3 ? 'bg-bmq-blue/10 border-bmq-blue' : 'bg-bmq-charcoal border-white/20'}`}>
-                    <div className={`w-1.5 h-1.5 rounded-full ${idx >= 3 ? 'bg-bmq-blue' : 'bg-white/30'}`}></div>
+                  <div className={`w-6 h-6 rounded-full border flex items-center justify-center mr-6 lg:mr-0 lg:mb-6 transition-all duration-500 z-10 ${idx >= 3 ? 'bg-bmq-gold/10 border-bmq-gold' : 'bg-bmq-charcoal border-white/20'}`}>
+                    <div className={`w-1.5 h-1.5 rounded-full ${idx >= 3 ? 'bg-bmq-gold' : 'bg-white/30'}`}></div>
                   </div>
                   
                   <span className={`text-[9px] md:text-[10px] tracking-[0.2em] font-medium uppercase max-w-[140px] text-left lg:text-center ${idx >= 3 ? 'text-bmq-ivory' : 'text-bmq-ivory/50'}`}>
@@ -355,7 +355,7 @@ export function Proteccion() {
                   className="flex flex-col md:flex-row md:items-center group"
                 >
                   <div className="md:w-1/3 flex items-center mb-4 md:mb-0">
-                    <span className="font-serif text-2xl text-bmq-ivory/20 mr-8 group-hover:text-bmq-blue transition-colors duration-300">{pillar.num}</span>
+                    <span className="font-serif text-2xl text-bmq-ivory/20 mr-8 group-hover:text-bmq-gold transition-colors duration-300">{pillar.num}</span>
                     <h3 className="text-xl md:text-2xl tracking-[0.15em] font-medium text-bmq-ivory uppercase group-hover:translate-x-2 transition-transform duration-300">{pillar.title}</h3>
                   </div>
                   <div className="md:w-2/3 md:pl-8">
@@ -373,7 +373,7 @@ export function Proteccion() {
 
       {/* 8. TRANSICIÓN A COBERTURAS (NEGRO - CIERRE) */}
       <section className="py-24 lg:py-40 bg-bmq-black text-bmq-ivory relative border-t border-white/5">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-bmq-blue/5 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-bmq-gold/5 pointer-events-none"></div>
         <div className="container mx-auto px-6 lg:px-12 relative z-10">
           
           <div className="max-w-4xl mx-auto text-center mb-24">

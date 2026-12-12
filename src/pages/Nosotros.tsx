@@ -105,7 +105,7 @@ export function Nosotros() {
                 className="border-t border-bmq-black/10 pt-8"
               >
                 <div className="flex items-center mb-6">
-                  <span className="font-serif text-2xl text-bmq-blue/40 mr-4">{item.num}</span>
+                  <span className="font-serif text-2xl text-bmq-gold/40 mr-4">{item.num}</span>
                   <h3 className="text-[11px] tracking-[0.2em] font-medium uppercase text-bmq-black">{item.title}</h3>
                 </div>
                 <p className="text-[15px] text-bmq-charcoal/70 font-normal leading-relaxed pl-10">
@@ -152,7 +152,7 @@ export function Nosotros() {
               <ArrowRight size={14} className="hidden md:block mx-6 text-white/20" />
               <span>ACOMPAÑAR</span>
               <ArrowRight size={14} className="hidden md:block mx-6 text-white/20" />
-              <span className="text-bmq-blue border-b border-bmq-blue/30 pb-1">DEFENDER</span>
+              <span className="text-bmq-gold border-b border-bmq-gold/30 pb-1">DEFENDER</span>
             </div>
           </div>
 
@@ -254,7 +254,7 @@ export function Nosotros() {
               transition={{ duration: 0.8 }}
               className="w-full lg:w-1/3 text-center lg:text-right lg:pr-12"
             >
-              <h3 className="font-serif text-3xl md:text-4xl text-bmq-blue mb-8">PREVENIR</h3>
+              <h3 className="font-serif text-3xl md:text-4xl text-bmq-gold mb-8">PREVENIR</h3>
               <ul className="space-y-4">
                 {['estructurar', 'documentar', 'orientar', 'acompañar'].map((item, i) => (
                   <li key={i} className="text-[14px] tracking-[0.2em] uppercase text-bmq-charcoal/60 font-medium">
@@ -436,7 +436,7 @@ export function Nosotros() {
               className="lg:w-1/2 w-full"
             >
               <div className="border border-bmq-black/10 p-10 lg:p-14 bg-white relative">
-                <div className="absolute top-0 right-0 w-2 h-2 bg-bmq-blue/50"></div>
+                <div className="absolute top-0 right-0 w-2 h-2 bg-bmq-gold/50"></div>
                 
                 <h3 className="text-[10px] tracking-[0.3em] uppercase text-bmq-charcoal/40 mb-8 block">
                   ENTORNOS CONTEMPLADOS
@@ -445,7 +445,7 @@ export function Nosotros() {
                 <ul className="space-y-6 border-l border-bmq-black/10 pl-6 mb-12">
                   {['Instagram', 'TikTok', 'Facebook', 'Google Maps'].map((red, idx) => (
                     <li key={idx} className="flex items-center text-[15px] tracking-widest font-medium text-bmq-black uppercase">
-                      <span className="w-1 h-1 bg-bmq-blue/70 mr-4 rounded-full"></span>
+                      <span className="w-1 h-1 bg-bmq-gold/70 mr-4 rounded-full"></span>
                       {red}
                     </li>
                   ))}
@@ -583,8 +583,8 @@ export function Nosotros() {
 
             <div className="border-t border-white/10 pt-16 flex flex-col items-center">
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/40 block mb-6">ESCRÍBANOS POR WHATSAPP</span>
-              <a href="https://wa.me/573016546268?text=Hola,%20estaba%20visitando%20su%20web.%20Estoy%20interesado%20en%20adquirir%20sus%20servicios" target="_blank" rel="noopener noreferrer" className="font-serif text-2xl text-bmq-ivory hover:text-bmq-blue transition-colors flex items-center mb-6">
-                <MessageCircle size={18} className="mr-4 text-bmq-blue" />
+              <a href="https://wa.me/573016546268?text=Hola,%20estaba%20visitando%20su%20web.%20Estoy%20interesado%20en%20adquirir%20sus%20servicios" target="_blank" rel="noopener noreferrer" className="font-serif text-2xl text-bmq-ivory hover:text-bmq-gold transition-colors flex items-center mb-6">
+                <MessageCircle size={18} className="mr-4 text-bmq-gold" />
                 +57 301 654 6268
               </a>
               <a href="https://wa.me/573016546268?text=Hola,%20estaba%20visitando%20su%20web.%20Estoy%20interesado%20en%20adquirir%20sus%20servicios" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-[10px] tracking-[0.2em] font-medium text-bmq-ivory/40 hover:text-bmq-ivory transition-colors group">

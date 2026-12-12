@@ -48,7 +48,7 @@ export function PreventionSection() {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   className="group flex items-center"
                 >
-                  <span className="w-6 h-[1px] bg-white/20 mr-6 group-hover:bg-bmq-blue group-hover:w-10 transition-all duration-300"></span>
+                  <span className="w-6 h-[1px] bg-white/20 mr-6 group-hover:bg-bmq-gold group-hover:w-10 transition-all duration-300"></span>
                   <span className="text-sm md:text-base tracking-wider text-bmq-ivory/80 group-hover:text-bmq-ivory transition-colors duration-300">{item}</span>
                 </motion.div>
               ))}

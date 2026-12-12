@@ -33,7 +33,7 @@ export function SystemSection() {
               transition={{ delay: index * 0.1, duration: 0.8 }}
               className="flex flex-col relative group"
             >
-              <div className="absolute -top-[81px] left-0 w-full h-[1px] bg-bmq-blue/0 group-hover:bg-bmq-blue transition-colors duration-500"></div>
+              <div className="absolute -top-[81px] left-0 w-full h-[1px] bg-bmq-gold/0 group-hover:bg-bmq-gold transition-colors duration-500"></div>
               <span className="font-serif text-[24px] md:text-[28px] text-bmq-ivory/30 mb-8 group-hover:text-bmq-gold transition-colors duration-300">{step.num}</span>
               <h3 className="text-[16px] md:text-[18px] tracking-[0.15em] font-medium mb-6 text-bmq-ivory">{step.title}</h3>
               <p className="text-[16px] md:text-[18px] text-bmq-ivory/80 font-normal leading-[1.6] pr-4">{step.desc}</p>

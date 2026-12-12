@@ -525,7 +525,7 @@ export const POLICY_SECTIONS: PolicySection[] = [
 export const POLICY_SIGNOFF = 'LA COMPAÑÍA';
 
 export const POLITICA_TRATAMIENTO_DATOS: LegalDocumentContent = {
-  path: '/politica-tratamiento-datos',
+  path: '/politica-de-tratamiento-de-datos',
   title: 'Política de Tratamiento de Datos Personales',
   printLabel: 'DESCARGAR O IMPRIMIR POLÍTICA',
   lead:

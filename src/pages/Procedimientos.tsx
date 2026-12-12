@@ -86,7 +86,7 @@ export function Procedimientos() {
 
                   <div className="flex flex-row lg:flex-col items-center lg:mb-8 z-10 w-full lg:w-auto">
                     <div className="w-6 h-6 rounded-full border border-white/20 bg-bmq-charcoal flex items-center justify-center mr-6 lg:mr-0 lg:mb-6 transition-all duration-500">
-                      <div className="w-1.5 h-1.5 rounded-full bg-bmq-blue/70 group-hover:bg-bmq-ivory transition-colors"></div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-bmq-gold/70 group-hover:bg-bmq-ivory transition-colors"></div>
                     </div>
                     <span className="text-[12px] tracking-[0.2em] font-medium uppercase text-bmq-ivory">
                       {step.title}
@@ -136,7 +136,7 @@ export function Procedimientos() {
                 className="border-t border-bmq-black/10 pt-8"
               >
                 <div className="flex items-center mb-6">
-                  <span className="font-serif text-2xl text-bmq-blue/40 mr-4">{ambito.num}</span>
+                  <span className="font-serif text-2xl text-bmq-gold/40 mr-4">{ambito.num}</span>
                 </div>
                 <h3 className="text-[11px] tracking-[0.2em] font-medium uppercase text-bmq-black mb-6 min-h-[40px]">{ambito.title}</h3>
                 <p className="text-[15px] text-bmq-charcoal/70 font-normal leading-relaxed">
@@ -205,7 +205,7 @@ export function Procedimientos() {
               <span className="text-white/20 mx-6">+</span>
               <span>COBERTURA</span>
               <span className="text-white/20 mx-6">=</span>
-              <span className="text-bmq-blue border-b border-bmq-blue/30 pb-1">PROTECCIÓN BMQ</span>
+              <span className="text-bmq-gold border-b border-bmq-gold/30 pb-1">PROTECCIÓN BMQ</span>
             </div>
 
             <motion.p 
@@ -312,7 +312,7 @@ export function Procedimientos() {
               <ArrowRight size={14} className="hidden md:block mx-6 text-white/20" />
               <span>CONTROVERSIA</span>
               <ArrowRight size={14} className="hidden md:block mx-6 text-white/20" />
-              <span className="text-bmq-blue border-b border-bmq-blue/30 pb-1">DEFENSA</span>
+              <span className="text-bmq-gold border-b border-bmq-gold/30 pb-1">DEFENSA</span>
             </div>
           </div>
         </div>
@@ -399,7 +399,7 @@ export function Procedimientos() {
               className="lg:w-1/2 w-full"
             >
               <div className="border border-white/10 p-10 lg:p-14 bg-bmq-black/30 relative">
-                <div className="absolute top-0 right-0 w-2 h-2 bg-bmq-blue/50"></div>
+                <div className="absolute top-0 right-0 w-2 h-2 bg-bmq-gold/50"></div>
                 
                 <h3 className="text-[10px] tracking-[0.3em] uppercase text-bmq-ivory/40 mb-8 block">
                   ENTORNOS CONTEMPLADOS
@@ -408,7 +408,7 @@ export function Procedimientos() {
                 <ul className="space-y-6 border-l border-white/10 pl-6 mb-12">
                   {['Instagram', 'TikTok', 'Facebook', 'Google Maps'].map((red, idx) => (
                     <li key={idx} className="flex items-center text-[15px] tracking-widest font-light text-bmq-ivory/90 uppercase">
-                      <span className="w-1 h-1 bg-bmq-blue/70 mr-4 rounded-full"></span>
+                      <span className="w-1 h-1 bg-bmq-gold/70 mr-4 rounded-full"></span>
                       {red}
                     </li>
                   ))}
@@ -439,7 +439,7 @@ export function Procedimientos() {
               transition={{ duration: 0.8 }}
               className="lg:w-1/2 border border-bmq-black/10 p-10 lg:p-14 bg-white"
             >
-              <span className="font-serif text-3xl text-bmq-blue/30 block mb-2">FASE 01</span>
+              <span className="font-serif text-3xl text-bmq-gold/30 block mb-2">FASE 01</span>
               <h3 className="text-[11px] tracking-[0.2em] font-medium uppercase text-bmq-black mb-6">PREVENTIVA</h3>
               <p className="text-[14px] text-bmq-charcoal/70 font-normal leading-relaxed mb-8">
                 Antes del procedimiento quirúrgico o tratamiento estético.
@@ -447,7 +447,7 @@ export function Procedimientos() {
               <ul className="space-y-4">
                 {['Asesoría', 'Documentación', 'Consentimientos', 'Historia clínica', 'Relación precontractual'].map((item, i) => (
                   <li key={i} className="flex items-center text-[14px] text-bmq-charcoal/80 font-light">
-                    <span className="w-1.5 h-1.5 rounded-full bg-bmq-blue/50 mr-4"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-bmq-gold/50 mr-4"></span>
                     {item}
                   </li>
                 ))}
@@ -461,7 +461,7 @@ export function Procedimientos() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="lg:w-1/2 border border-bmq-black/10 p-10 lg:p-14 bg-white"
             >
-              <span className="font-serif text-3xl text-bmq-blue/30 block mb-2">FASE 02</span>
+              <span className="font-serif text-3xl text-bmq-gold/30 block mb-2">FASE 02</span>
               <h3 className="text-[11px] tracking-[0.2em] font-medium uppercase text-bmq-black mb-6">REACTIVA</h3>
               <p className="text-[14px] text-bmq-charcoal/70 font-normal leading-relaxed mb-8">
                 Posterior al procedimiento.
@@ -469,7 +469,7 @@ export function Procedimientos() {
               <ul className="space-y-4">
                 {['Acompañamiento posoperatorio', 'Gestión de crisis', 'Relación médico-paciente', 'Defensa jurídica'].map((item, i) => (
                   <li key={i} className="flex items-center text-[14px] text-bmq-charcoal/80 font-light">
-                    <span className="w-1.5 h-1.5 rounded-full bg-bmq-blue/50 mr-4"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-bmq-gold/50 mr-4"></span>
                     {item}
                   </li>
                 ))}
@@ -581,7 +581,7 @@ export function Procedimientos() {
                 { step: 'AFILIACIÓN', color: 'text-bmq-ivory/60' },
                 { step: 'PACIENTE', color: 'text-bmq-ivory/60' },
                 { step: 'PROCEDIMIENTO', color: 'text-bmq-ivory/60' },
-                { step: 'COBERTURA', color: 'text-bmq-blue' }
+                { step: 'COBERTURA', color: 'text-bmq-gold' }
               ].map((item, idx) => (
                 <motion.div 
                   key={idx}
@@ -595,8 +595,8 @@ export function Procedimientos() {
                     <div className="lg:hidden absolute left-3 top-8 bottom-[-3rem] w-[1px] bg-white/10 z-0"></div>
                   )}
 
-                  <div className={`w-6 h-6 rounded-full border ${idx === 3 ? 'border-bmq-blue bg-bmq-black' : 'border-white/20 bg-bmq-charcoal'} flex items-center justify-center mr-6 lg:mr-0 lg:mb-6 transition-all duration-500 z-10`}>
-                    <div className={`w-1.5 h-1.5 rounded-full ${idx === 3 ? 'bg-bmq-blue' : 'bg-white/30'}`}></div>
+                  <div className={`w-6 h-6 rounded-full border ${idx === 3 ? 'border-bmq-gold bg-bmq-black' : 'border-white/20 bg-bmq-charcoal'} flex items-center justify-center mr-6 lg:mr-0 lg:mb-6 transition-all duration-500 z-10`}>
+                    <div className={`w-1.5 h-1.5 rounded-full ${idx === 3 ? 'bg-bmq-gold' : 'bg-white/30'}`}></div>
                   </div>
                   
                   <span className={`text-[10px] tracking-[0.2em] font-medium uppercase text-left lg:text-center ${item.color}`}>

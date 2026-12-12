@@ -5,6 +5,7 @@ import { ArrowRight, ArrowLeft, Check, Edit2, AlertCircle } from 'lucide-react';
 import { type CoverageType, type PricingCategory, PRICING_CATEGORIES, formatCurrency } from '../../lib/pricing';
 import { getJson, postJson } from '../../lib/api';
 import { useAuth, type PaymentMode } from '../../contexts/AuthContext';
+import { coverageTextClass } from '../../lib/coverage';
 import { payWithWompi } from '../../lib/payments';
 
 export type RequestStatus = 'submitted' | 'payment_pending' | 'payment_verification' | 'paid' | 'issued';
@@ -674,12 +675,12 @@ export function SolicitarPoliza() {
                   <button 
                     onClick={() => updateNestedField('coverageType', '', 'basica')}
                     className={`p-8 lg:p-12 text-left border transition-all duration-300 relative ${
-                      formData.coverageType === 'basica' ? 'border-bmq-ivory bg-bmq-ivory/5' : 'border-white/10 hover:border-white/30'
+                      formData.coverageType === 'basica' ? 'border-bmq-blue bg-bmq-blue/5' : 'border-white/10 hover:border-bmq-blue/30'
                     }`}
                   >
-                    {formData.coverageType === 'basica' && <div className="absolute top-6 right-6 w-2 h-2 rounded-full bg-bmq-ivory" />}
-                    <h3 className="font-serif text-3xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
-                    <span className="text-[0.65rem] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-6">Garantía Básica</span>
+                    {formData.coverageType === 'basica' && <div className="absolute top-6 right-6 w-2 h-2 rounded-full bg-bmq-blue" />}
+                    <h3 className="font-serif text-3xl text-bmq-blue mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
+                    <span className="text-[0.65rem] tracking-[0.2em] uppercase text-bmq-blue/80 block mb-6">Garantía Básica</span>
                     <p className="text-sm text-bmq-ivory/70 font-light leading-relaxed mb-4">
                       Protección jurídica, asesoría preventiva y representación ante controversias.
                     </p>
@@ -783,7 +784,7 @@ export function SolicitarPoliza() {
               <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                 <h1 className="font-serif text-3xl lg:text-5xl mb-8">Datos del paciente</h1>
                 
-                <div className="bg-bmq-blue/10 border-l border-bmq-blue p-6 mb-8">
+                <div className="bg-bmq-gold/10 border-l border-bmq-gold p-6 mb-8">
                   <p className="text-sm text-bmq-ivory/80 font-light leading-relaxed">
                     La privacidad es fundamental. Solicitamos únicamente la identificación básica del paciente para asociarlo a la cobertura. <strong className="font-medium text-bmq-ivory">No requerimos ni solicitamos historia clínica o información médica.</strong>
                   </p>
@@ -923,7 +924,7 @@ export function SolicitarPoliza() {
                     <h3 className="text-xs tracking-[0.2em] uppercase text-bmq-ivory/50 mb-8">Aplicación Comercial</h3>
                     
                     {user?.paymentMode === 'immediate' && (
-                       <div className="border border-bmq-blue/30 bg-bmq-blue/5 p-6">
+                       <div className="border border-bmq-gold/30 bg-bmq-gold/5 p-6">
                          <span className="block text-sm text-bmq-ivory tracking-wider mb-2">PAGO POR EMISIÓN</span>
                          <span className="block text-sm font-light text-bmq-ivory/70 leading-relaxed">Al enviar la solicitud pagarás en línea con Wompi (tarjeta, PSE, Nequi y más). La póliza se emitirá automáticamente cuando el pago sea aprobado.</span>
                        </div>
@@ -973,14 +974,14 @@ export function SolicitarPoliza() {
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="font-serif text-2xl">{formData.coverageType === 'plus' ? 'BMQ+ (Plus)' : 'BMQ (Básica)'}</p>
+                        <p className={`font-serif text-2xl ${coverageTextClass(formData.coverageType)}`}>{formData.coverageType === 'plus' ? 'BMQ+ (Plus)' : 'BMQ (Básica)'}</p>
                         <span className="text-xs text-bmq-ivory/50 uppercase mt-2 block">
                           {user?.paymentMode === 'immediate' ? 'Pago por Emisión' : user?.paymentMode === 'balance' ? 'Bolsa de Saldo' : 'Pago Posterior'}
                         </span>
                       </div>
                       <div className="text-right">
                         <span className="text-xs tracking-widest uppercase text-bmq-gold block mb-1">TOTAL DE EMISIÓN</span>
-                        <span className="font-serif text-2xl text-bmq-gold">{formatCurrency(currentPricing?.total || 0)}</span>
+                        <span className={`font-serif text-2xl ${coverageTextClass(formData.coverageType)}`}>{formatCurrency(currentPricing?.total || 0)}</span>
                       </div>
                     </div>
                   </div>

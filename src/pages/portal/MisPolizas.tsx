@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FileText, Download, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { coverageTextClass } from '../../lib/coverage';
 import { getJson, openPolicyPdf, type BmqPolicy } from '../../lib/api';
 
 /** Estilo del estado de la póliza (BmqPolicy.status). */
@@ -151,9 +152,9 @@ export function MisPolizas() {
                     <td className="p-6">{request?.patient_name || '—'}</td>
                     <td className="p-6">{request?.procedure_category_label || '—'}</td>
                     <td className="p-6">{request?.room_entry_date || item.issued_at?.substring(0, 10) || '—'}</td>
-                    <td className="p-6 text-bmq-gold">{request?.coverage_type_label || '—'}</td>
+                    <td className={`p-6 ${coverageTextClass(request?.coverage_type_label)}`}>{request?.coverage_type_label || '—'}</td>
                     <td className="p-6">
-                      <span className={`${statusClass(item.status)} px-3 py-1 text-xs`}>{item.status_label}</span>
+                      <span className={`${statusClass(item.status)} inline-block whitespace-nowrap px-3 py-1 text-xs`}>{item.status_label}</span>
                     </td>
                     <td className="p-6 text-right">
                       {/* El certificado histórico se conserva aunque la póliza esté anulada. */}
@@ -161,7 +162,7 @@ export function MisPolizas() {
                         <button
                           type="button"
                           onClick={() => openPolicyPdf(item.id as string).catch((e) => alert(e instanceof Error ? e.message : 'No se pudo abrir el PDF.'))}
-                          className="text-bmq-blue hover:text-white transition-colors text-xs tracking-widest uppercase flex items-center justify-end w-full mb-2"
+                          className="text-bmq-gold hover:text-white transition-colors text-xs tracking-widest uppercase flex items-center justify-end w-full mb-2"
                         >
                           <Download size={14} className="mr-2" /> VER PDF
                         </button>

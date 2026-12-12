@@ -51,7 +51,7 @@ export const AUTORIZACION_TRATAMIENTO_DATOS: LegalDocumentContent = {
             { label: 'NIT', value: 'Pendiente de confirmar', pending: true },
             { label: 'Domicilio', value: 'Carrera 43 # 5A – 113, Oficina 702, Edificio One Plaza, Medellín, Colombia' },
             { label: 'Teléfono', value: '+57 301 654 6268' },
-            { label: 'Correo electrónico', value: 'contact@blindajemedicoquirurgico.com' },
+            { label: 'Correo electrónico', value: 'contacto@blindajemedicoquirurgico.com' },
           ],
         },
         {
@@ -81,7 +81,7 @@ export const AUTORIZACION_TRATAMIENTO_DATOS: LegalDocumentContent = {
       blocks: [
         {
           type: 'p',
-          text: `Usted podrá ejercer los derechos que la Ley prevé, siguiendo los procedimientos que BMQ proporciona para tales efectos, los cuales puede conocer en nuestra Política de Tratamiento de Datos Personales, publicada en ${SITE}/politica-tratamiento-datos. Para dudas e inquietudes relacionadas con estos temas puede escribirnos a: contact@blindajemedicoquirurgico.com.`,
+          text: `Usted podrá ejercer los derechos que la Ley prevé, siguiendo los procedimientos que BMQ proporciona para tales efectos, los cuales puede conocer en nuestra Política de Tratamiento de Datos Personales, publicada en ${SITE}/politica-de-tratamiento-de-datos. Para dudas e inquietudes relacionadas con estos temas puede escribirnos a: contacto@blindajemedicoquirurgico.com.`,
         },
         {
           type: 'p',

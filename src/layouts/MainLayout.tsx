@@ -13,7 +13,7 @@ export function MainLayout() {
   }, [pathname]);
 
   return (
-    <div className="bg-bmq-black text-bmq-ivory min-h-screen font-sans selection:bg-bmq-blue selection:text-white">
+    <div className="bg-bmq-black text-bmq-ivory min-h-screen font-sans selection:bg-bmq-gold selection:text-bmq-black">
       <Header />
       <main>
         <Outlet />

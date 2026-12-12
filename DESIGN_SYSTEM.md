@@ -19,13 +19,14 @@ La combinación visual oficial de BMQ es: `BLACK` / `CHARCOAL` / `BMQ BLUE` / `C
 ### 3. AZUL BMQ
 - **HEX:** `#167BCB`
 - **Variable CSS:** `--color-bmq-blue`
-- **Uso:** Color corporativo principal, CTAs, enlaces, indicadores activos, elementos interactivos, acentos relacionados con la identidad médica/institucional.
+- **Uso:** EXCLUSIVO como distintivo de la póliza **BMQ Básica** (nombre, selección, columna, checks y página de la cobertura).
+- **Regla Estricta:** No usar en CTAs, enlaces, navegación ni decoración general. En código, usar `coverageTextClass` (`src/lib/coverage.ts`) cuando el tipo venga de datos.
 
 ### 4. DORADO CHAMPAGNE
 - **HEX:** `#C8A96B`
 - **Variable CSS:** `--color-bmq-gold`
-- **Uso:** Acentos premium, *eyebrow labels*, líneas decorativas, detalles de alto valor, elementos relacionados con BMQ+, estados destacados.
-- **Regla Estricta:** NO debe utilizarse como color dominante. Funciona exclusivamente como acento de lujo sobrio e institucional.
+- **Uso:** Color de acento del sistema (CTAs, enlaces, navegación activa, líneas decorativas, *eyebrow labels*) y distintivo de la póliza **BMQ+ (Plus)**.
+- **Regla Estricta:** Se usa como acento, no como fondo dominante. Sobre marfil o blanco tiene poco contraste: evitarlo en texto pequeño esencial.
 
 ### 5. MARFIL
 - **HEX:** `#F4F1EA`

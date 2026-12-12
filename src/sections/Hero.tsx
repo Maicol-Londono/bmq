@@ -52,7 +52,7 @@ export function Hero() {
             CONOCER BMQ
             <ArrowRight size={14} className="ml-3 group-hover:translate-x-1 transition-transform" />
           </a>
-          <a href="#asesoria" className="group px-8 py-4 text-xs tracking-widest font-medium text-bmq-ivory border border-white/20 flex items-center transition-all duration-300 hover:border-bmq-blue hover:text-white">
+          <a href="#asesoria" className="group px-8 py-4 text-xs tracking-widest font-medium text-bmq-ivory border border-white/20 flex items-center transition-all duration-300 hover:border-bmq-gold hover:text-white">
             HABLAR CON UN ESPECIALISTA
           </a>
         </motion.div>

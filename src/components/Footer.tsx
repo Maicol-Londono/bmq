@@ -47,7 +47,7 @@ export function Footer() {
   ];
 
   const legal = [
-    { name: 'Política de tratamiento de datos', href: '/politica-tratamiento-datos' },
+    { name: 'Política de tratamiento de datos', href: '/politica-de-tratamiento-de-datos' },
     { name: 'Aviso de privacidad', href: '/aviso-de-privacidad' },
     { name: 'Autorización de tratamiento de datos', href: '/autorizacion-tratamiento-datos' },
   ];

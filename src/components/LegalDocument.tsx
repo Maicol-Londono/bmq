@@ -19,7 +19,7 @@ function Block({ block }: { block: LegalBlock }) {
         <ol className="list-none space-y-5 my-8 p-0">
           {block.items.map((item) => (
             <li key={item.label} className="grid grid-cols-[2.25rem_1fr] md:grid-cols-[2.75rem_1fr] gap-x-2 text-[17px] md:text-[18px] leading-8 text-bmq-black/85">
-              <span className="font-medium text-bmq-blue">{item.label}</span>
+              <span className="font-medium text-bmq-gold">{item.label}</span>
               <span>
                 {item.term && <strong className="font-semibold text-bmq-black">{item.term}: </strong>}
                 {item.text}
@@ -182,10 +182,10 @@ export function LegalDocument({ doc }: { doc: LegalDocumentContent }) {
             className={`flex gap-3 py-2 pl-4 border-l text-[15px] leading-snug transition-colors duration-300 ${
               active === s.id
                 ? 'border-bmq-gold text-bmq-black font-medium'
-                : 'border-bmq-black/15 text-bmq-black/65 hover:text-bmq-black hover:border-bmq-blue'
+                : 'border-bmq-black/15 text-bmq-black/65 hover:text-bmq-black hover:border-bmq-gold'
             }`}
           >
-            <span className="w-5 shrink-0 text-bmq-blue">{s.n}.</span>
+            <span className="w-5 shrink-0 text-bmq-gold">{s.n}.</span>
             <span>{s.title}</span>
           </a>
         </li>

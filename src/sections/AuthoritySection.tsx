@@ -35,11 +35,11 @@ export function AuthoritySection() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="border-t border-white/10 pt-6 group"
             >
-              <h4 className="text-[16px] tracking-[0.15em] text-bmq-ivory/90 mb-4 uppercase group-hover:text-bmq-blue transition-colors duration-300">{item.title}</h4>
+              <h4 className="text-[16px] tracking-[0.15em] text-bmq-ivory/90 mb-4 uppercase group-hover:text-bmq-gold transition-colors duration-300">{item.title}</h4>
               <p className="text-[14px] md:text-[15px] text-bmq-ivory/60 font-light leading-relaxed">
                 {item.desc}
               </p>
-              <div className="mt-8 w-8 h-[1px] bg-white/5 group-hover:w-full group-hover:bg-bmq-blue/50 transition-all duration-700"></div>
+              <div className="mt-8 w-8 h-[1px] bg-white/5 group-hover:w-full group-hover:bg-bmq-gold/50 transition-all duration-700"></div>
             </motion.div>
           ))}
         </div>

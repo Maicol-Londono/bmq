@@ -28,14 +28,14 @@ export function ProtectionLevelsSection() {
           >
             <div className="absolute top-0 left-0 w-full h-[1px] bg-bmq-blue/0 group-hover:bg-bmq-blue transition-colors duration-500"></div>
             
-            <h3 className="font-serif text-3xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
-            <span className="text-[0.65rem] tracking-[0.2em] text-bmq-ivory/50 uppercase block mb-12">Protección Jurídica</span>
+            <h3 className="font-serif text-3xl text-bmq-blue mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
+            <span className="text-[0.65rem] tracking-[0.2em] text-bmq-blue/80 uppercase block mb-12">Protección Jurídica</span>
             
             <p className="text-sm text-bmq-ivory/70 font-light leading-relaxed mb-16 flex-grow">
               Esquema de defensa especializado, acompañamiento preventivo y representación ante controversias profesionales.
             </p>
             
-            <Link to="/coberturas" className="text-xs tracking-widest text-bmq-ivory border-b border-white/20 pb-2 hover:border-bmq-ivory hover:text-white transition-all duration-300">
+            <Link to="/coberturas" className="text-xs tracking-widest text-bmq-blue border-b border-bmq-blue/30 pb-2 hover:border-bmq-blue hover:text-bmq-ivory transition-all duration-300">
               VER COBERTURAS
             </Link>
           </motion.div>

@@ -48,7 +48,7 @@ Este documento registra las decisiones, estado actual y directrices oficiales de
 ## 5. Lineamientos de Contenido (Web Pública)
 - **[DECISIÓN]** **Regla estricta:** No inventar información comercial. No usar estadísticas falsas, testimonios ficticios, cifras de clientes/médicos irreales, premios no verificados o afirmaciones no sustentadas.
 - **[DECISIÓN]** Toda afirmación institucional debe estar sustentada por material oficial de BMQ.
-- **[DECISIÓN]** **Contacto Oficial:** Edificio One Plaza (Carrera 43 # 5A – 113, Oficina 702, Medellín). Email: `contact@blindajemedicoquirurgico.com`. Teléfono principal: `+57 301 654 6268` (existe también `+57 316 482 1047` pero no reemplaza al principal).
+- **[DECISIÓN]** **Contacto Oficial:** Edificio One Plaza (Carrera 43 # 5A – 113, Oficina 702, Medellín). Email: `contacto@blindajemedicoquirurgico.com`. Teléfono principal: `+57 301 654 6268` (existe también `+57 316 482 1047` pero no reemplaza al principal).
 
 ## 6. Componente Reutilizable: BMQ Network
 - **[OBSERVADO]** `BmqNetworkCarousel.tsx` creado para `Home` y `Nosotros`.

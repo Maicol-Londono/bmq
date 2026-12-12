@@ -67,7 +67,7 @@ export function CoberturasPlus() {
               </p>
               
               <div className="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-8 text-[12px] tracking-[0.2em] uppercase font-medium">
-                <span className="text-bmq-blue border-b border-bmq-blue/20 pb-2">PROTECCIÓN JURÍDICA</span>
+                <span className="text-bmq-gold border-b border-bmq-gold/20 pb-2">PROTECCIÓN JURÍDICA</span>
                 <span className="text-bmq-black/20">+</span>
                 <span className="text-bmq-gold border-b border-bmq-gold/40 pb-2">RESPALDO ECONÓMICO</span>
               </div>
@@ -567,7 +567,7 @@ export function CoberturasPlus() {
               <div className="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-12 mb-12">
                 
                 <div className="flex flex-col items-center">
-                  <span className="font-serif text-2xl text-bmq-ivory/50 mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></span>
+                  <span className="font-serif text-2xl text-bmq-blue mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></span>
                   <span className="text-[10px] tracking-[0.2em] font-medium text-bmq-blue border-b border-bmq-blue/20 pb-1 uppercase">PROTECCIÓN JURÍDICA</span>
                 </div>
 
@@ -623,7 +623,7 @@ export function CoberturasPlus() {
                 'Protección durante la vigencia y prescripción aplicable',
               ].map((item, idx) => (
                 <li key={idx} className="flex items-start">
-                  <Check size={16} className="text-bmq-blue mr-4 mt-0.5 flex-shrink-0" />
+                  <Check size={16} className="text-bmq-gold mr-4 mt-0.5 flex-shrink-0" />
                   <span className="text-[15px] font-light text-bmq-black leading-relaxed">
                     {item}
                   </span>

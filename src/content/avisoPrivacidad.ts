@@ -40,7 +40,7 @@ export const AVISO_PRIVACIDAD: LegalDocumentContent = {
             { label: 'Dirección', value: 'Carrera 43 # 5A – 113, Oficina 702, Edificio One Plaza' },
             { label: 'Domicilio', value: 'Medellín, Colombia' },
             { label: 'Teléfono', value: '+57 301 654 6268' },
-            { label: 'Correo electrónico', value: 'contact@blindajemedicoquirurgico.com' },
+            { label: 'Correo electrónico', value: 'contacto@blindajemedicoquirurgico.com' },
             { label: 'Página web', value: SITE },
           ],
         },
@@ -141,11 +141,11 @@ export const AVISO_PRIVACIDAD: LegalDocumentContent = {
       blocks: [
         {
           type: 'p',
-          text: `La Política de Tratamiento de Datos Personales de BMQ puede ser consultada en la siguiente dirección: ${SITE}/politica-tratamiento-datos`,
+          text: `La Política de Tratamiento de Datos Personales de BMQ puede ser consultada en la siguiente dirección: ${SITE}/politica-de-tratamiento-de-datos`,
         },
         {
           type: 'p',
-          text: `Cualquier cambio que se presente respecto de la política se informará a través de la misma dirección electrónica: ${SITE}/politica-tratamiento-datos`,
+          text: `Cualquier cambio que se presente respecto de la política se informará a través de la misma dirección electrónica: ${SITE}/politica-de-tratamiento-de-datos`,
         },
       ],
     },
@@ -168,7 +168,7 @@ export const AVISO_PRIVACIDAD: LegalDocumentContent = {
         {
           type: 'p',
           text:
-            'La Gerencia de BMQ será la responsable de atender las peticiones, quejas y reclamos que formule el titular del dato en ejercicio de los derechos contemplados en el numeral 5 de la Política de Tratamiento de Datos Personales, a excepción del descrito en su literal e). Para tales efectos, el titular del dato personal o quien ejerza su representación podrá enviar su petición, queja o reclamo al correo electrónico contact@blindajemedicoquirurgico.com, comunicarse al teléfono +57 301 654 6268 o radicarla en la siguiente dirección: Carrera 43 # 5A – 113, Oficina 702, Edificio One Plaza, Medellín, Colombia.',
+            'La Gerencia de BMQ será la responsable de atender las peticiones, quejas y reclamos que formule el titular del dato en ejercicio de los derechos contemplados en el numeral 5 de la Política de Tratamiento de Datos Personales, a excepción del descrito en su literal e). Para tales efectos, el titular del dato personal o quien ejerza su representación podrá enviar su petición, queja o reclamo al correo electrónico contacto@blindajemedicoquirurgico.com, comunicarse al teléfono +57 301 654 6268 o radicarla en la siguiente dirección: Carrera 43 # 5A – 113, Oficina 702, Edificio One Plaza, Medellín, Colombia.',
         },
       ],
     },

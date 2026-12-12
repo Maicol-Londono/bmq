@@ -45,7 +45,7 @@ export function Contacto() {
               className="flex flex-col space-y-16"
             >
               <div>
-                <h3 className="text-[11px] tracking-[0.2em] font-medium uppercase text-bmq-blue mb-8 flex items-center">
+                <h3 className="text-[11px] tracking-[0.2em] font-medium uppercase text-bmq-gold mb-8 flex items-center">
                   <MapPin size={16} className="mr-3" />
                   NUESTRAS OFICINAS
                 </h3>
@@ -58,16 +58,16 @@ export function Contacto() {
               </div>
 
               <div className="border-t border-white/10 pt-12">
-                <h3 className="text-[11px] tracking-[0.2em] font-medium uppercase text-bmq-blue mb-8">
+                <h3 className="text-[11px] tracking-[0.2em] font-medium uppercase text-bmq-gold mb-8">
                   CANALES DIRECTOS
                 </h3>
                 <div className="flex flex-col space-y-8">
-                  <a href="mailto:contact@blindajemedicoquirurgico.com" className="group flex items-center text-[15px] md:text-[17px] text-bmq-ivory/80 font-light hover:text-bmq-ivory transition-colors">
-                    <Mail size={18} className="mr-4 text-bmq-ivory/30 group-hover:text-bmq-blue transition-colors" />
-                    contact@blindajemedicoquirurgico.com
+                  <a href="mailto:contacto@blindajemedicoquirurgico.com" className="group flex items-center text-[15px] md:text-[17px] text-bmq-ivory/80 font-light hover:text-bmq-ivory transition-colors">
+                    <Mail size={18} className="mr-4 text-bmq-ivory/30 group-hover:text-bmq-gold transition-colors" />
+                    contacto@blindajemedicoquirurgico.com
                   </a>
                   <a href="https://wa.me/573016546268?text=Hola,%20estaba%20visitando%20su%20web.%20Estoy%20interesado%20en%20adquirir%20sus%20servicios" target="_blank" rel="noopener noreferrer" className="group flex items-center text-[15px] md:text-[17px] text-bmq-ivory/80 font-light hover:text-bmq-ivory transition-colors">
-                    <MessageCircle size={18} className="mr-4 text-bmq-ivory/30 group-hover:text-bmq-blue transition-colors mt-1 self-start" />
+                    <MessageCircle size={18} className="mr-4 text-bmq-ivory/30 group-hover:text-bmq-gold transition-colors mt-1 self-start" />
                     <span className="flex flex-col">
                       <span className="text-[10px] tracking-[0.2em] font-medium uppercase text-bmq-ivory/50 mb-1">WHATSAPP</span>
                       <span>+57 301 654 6268</span>
@@ -148,7 +148,7 @@ export function Contacto() {
                 <p className="text-[15px] text-bmq-charcoal/70 font-normal leading-relaxed mb-8 flex-grow">
                   {op.desc}
                 </p>
-                <Link to={op.link} className="inline-flex items-center text-[10px] tracking-[0.2em] font-medium text-bmq-blue hover:text-bmq-black transition-colors group mt-auto">
+                <Link to={op.link} className="inline-flex items-center text-[10px] tracking-[0.2em] font-medium text-bmq-gold hover:text-bmq-black transition-colors group mt-auto">
                   {op.cta}
                   <ArrowRight size={12} className="ml-3 group-hover:translate-x-2 transition-transform duration-300" />
                 </Link>

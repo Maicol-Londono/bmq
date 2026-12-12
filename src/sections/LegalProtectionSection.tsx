@@ -46,7 +46,7 @@ export function LegalProtectionSection() {
               >
                 <div className="flex items-start md:items-center justify-between">
                   <div className="flex items-start md:items-center flex-col md:flex-row">
-                    <span className={`font-serif text-xl md:text-2xl w-16 mb-4 md:mb-0 transition-colors duration-500 ${hoveredIndex === index ? 'text-bmq-blue' : 'text-bmq-ivory/30'}`}>
+                    <span className={`font-serif text-xl md:text-2xl w-16 mb-4 md:mb-0 transition-colors duration-500 ${hoveredIndex === index ? 'text-bmq-gold' : 'text-bmq-ivory/30'}`}>
                       {area.num}
                     </span>
                     <h3 className={`text-xl md:text-3xl font-serif tracking-wide transition-all duration-500 ${hoveredIndex === index ? 'text-bmq-ivory translate-x-0' : 'text-bmq-ivory/50 md:-translate-x-4'}`}>
@@ -72,7 +72,7 @@ export function LegalProtectionSection() {
                 </div>
                 
                 {/* Active Line Indicator */}
-                <div className={`absolute bottom-0 left-0 h-[1px] bg-bmq-blue transition-all duration-500 ${hoveredIndex === index ? 'w-full' : 'w-0'}`}></div>
+                <div className={`absolute bottom-0 left-0 h-[1px] bg-bmq-gold transition-all duration-500 ${hoveredIndex === index ? 'w-full' : 'w-0'}`}></div>
               </div>
             ))}
           </div>

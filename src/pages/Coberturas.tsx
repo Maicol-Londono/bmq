@@ -173,7 +173,7 @@ export function Coberturas() {
               transition={{ duration: 0.8 }}
               className="border-l border-bmq-blue/30 pl-8 lg:pl-12 py-4"
             >
-              <h3 className="font-serif text-4xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
+              <h3 className="font-serif text-4xl text-bmq-blue mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-6">PROTECCIÓN JURÍDICA</span>
               <p className="text-[17px] text-bmq-ivory/70 font-light leading-relaxed">
                 Asesoría, acompañamiento y defensa jurídica especializada para el
@@ -327,7 +327,7 @@ export function Coberturas() {
               transition={{ duration: 0.8 }}
               className="border border-white/10 p-10 lg:p-16 flex flex-col items-start hover:border-bmq-ivory/30 transition-colors duration-500"
             >
-              <h3 className="font-serif text-3xl md:text-4xl text-bmq-ivory mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
+              <h3 className="font-serif text-3xl md:text-4xl text-bmq-blue mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
               <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-10">PROTECCIÓN JURÍDICA</span>
               <p className="text-[16px] text-bmq-ivory/70 font-light leading-relaxed mb-16 flex-1">
                 Conozca en detalle el alcance de la Cobertura Básica.

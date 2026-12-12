@@ -88,7 +88,7 @@ export function HeroCinematic() {
             initial={{ scaleX: 0, opacity: 0, transformOrigin: "left" }}
             animate={{ scaleX: 1, opacity: 1 }}
             transition={{ duration: 1.5, delay: timeline.lineReveal, ease: "easeInOut" }}
-            className="w-16 h-[1px] bg-bmq-blue mb-10"
+            className="w-16 h-[1px] bg-bmq-gold mb-10"
           />
 
           {/* Headline Reveal */}
@@ -134,7 +134,7 @@ export function HeroCinematic() {
               CONOCER BMQ
               <ArrowRight size={14} className="ml-4 group-hover:translate-x-2 transition-transform duration-500" />
             </Link>
-            <Link to="/contacto" className="group px-8 py-4 text-[0.65rem] md:text-xs tracking-[0.2em] font-medium text-bmq-ivory border border-white/20 flex items-center transition-all duration-500 hover:border-bmq-blue hover:text-white">
+            <Link to="/contacto" className="group px-8 py-4 text-[0.65rem] md:text-xs tracking-[0.2em] font-medium text-bmq-ivory border border-white/20 flex items-center transition-all duration-500 hover:border-bmq-gold hover:text-white">
               HABLAR CON UN ESPECIALISTA
             </Link>
           </motion.div>
@@ -152,7 +152,7 @@ export function HeroCinematic() {
       >
         <span 
           style={{ writingMode: 'vertical-rl' }}
-          className="text-[0.65rem] tracking-[0.4em] text-bmq-blue uppercase mb-8 group-hover:-translate-y-2 transition-transform duration-500 font-medium drop-shadow-sm"
+          className="text-[0.65rem] tracking-[0.4em] text-bmq-gold uppercase mb-8 group-hover:-translate-y-2 transition-transform duration-500 font-medium drop-shadow-sm"
         >
           DESCUBRIR
         </span>
@@ -160,7 +160,7 @@ export function HeroCinematic() {
           initial={{ height: 0 }}
           animate={{ height: 36 }}
           transition={{ duration: 1.5, delay: timeline.indicatorReveal + 0.5, ease: "circOut" }}
-          className="w-[1.5px] bg-bmq-blue block group-hover:h-12 group-hover:-translate-y-2 transition-all duration-500 shadow-[0_0_8px_rgba(22,123,203,0.5)]"
+          className="w-[1.5px] bg-bmq-gold block group-hover:h-12 group-hover:-translate-y-2 transition-all duration-500 shadow-[0_0_8px_rgba(200,169,107,0.5)]"
         />
       </motion.a>
     </section>

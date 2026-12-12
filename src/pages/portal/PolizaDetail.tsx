@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, FileText, Download } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import { coverageTextClass } from '../../lib/coverage';
 import { getJson, openPolicyPdf, type BmqPolicy } from '../../lib/api';
 
 export function PolizaDetail() {
@@ -94,7 +95,7 @@ export function PolizaDetail() {
               <button
                 type="button"
                 onClick={() => openPolicyPdf(data.id as string).catch((e) => alert(e instanceof Error ? e.message : 'No se pudo abrir el PDF.'))}
-                className="flex items-center text-xs tracking-widest uppercase bg-bmq-blue hover:bg-bmq-blue/80 text-white px-6 py-3 transition-colors"
+                className="flex items-center text-xs tracking-widest uppercase bg-bmq-gold hover:bg-bmq-gold/80 text-bmq-black px-6 py-3 transition-colors"
               >
                 <Download size={16} className="mr-2" /> VER PDF
               </button>
@@ -134,7 +135,7 @@ export function PolizaDetail() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
               <p className="text-bmq-ivory/40 mb-1">Tipo de Cobertura</p>
-              <p className="text-bmq-gold font-medium">{request?.coverage_type_label || 'Histórica'}</p>
+              <p className={`${coverageTextClass(request?.coverage_type_label)} font-medium`}>{request?.coverage_type_label || 'Histórica'}</p>
             </div>
             <div>
               <p className="text-bmq-ivory/40 mb-1">Estado de la Solicitud</p>

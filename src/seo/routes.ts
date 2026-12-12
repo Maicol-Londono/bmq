@@ -11,7 +11,7 @@ export const LOGO_URL = '/images/logos/BMQ_H-D-T.png';
 
 // Datos verificados en BUSINESS_RULES.md §5 y en la página /contacto.
 export const CONTACT = {
-  email: 'contact@blindajemedicoquirurgico.com',
+  email: 'contacto@blindajemedicoquirurgico.com',
   telephone: '+57 301 654 6268',
   streetAddress: 'Carrera 43 # 5A – 113, Oficina 702, Edificio One Plaza',
   locality: 'Medellín',
@@ -105,7 +105,7 @@ export const PUBLIC_ROUTES: RouteSeo[] = [
   },
   {
     // Texto legal pendiente de validación jurídica: ver informe. Para dejar de indexarla, poner indexable en false.
-    path: '/politica-tratamiento-datos',
+    path: '/politica-de-tratamiento-de-datos',
     title: 'Política de Tratamiento de Datos Personales | BMQ',
     description:
       'Consulta la Política de Tratamiento de Datos Personales de Blindaje Médico Quirúrgico y conoce las disposiciones sobre el uso y la protección de la información personal.',

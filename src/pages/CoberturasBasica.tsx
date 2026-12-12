@@ -435,7 +435,7 @@ export function CoberturasBasica() {
                 <h3 className="text-[14px] tracking-[0.1em] font-medium uppercase text-bmq-ivory mb-8 leading-loose min-h-[60px]">
                   CIRUGÍA / CIRUGÍA PLÁSTICA /<br />CIRUJANOS / CLÍNICAS / IPS
                 </h3>
-                <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-gold block mb-2">VALOR DE COBERTURA</span>
+                <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-blue block mb-2">VALOR DE COBERTURA</span>
                 <p className="font-serif text-4xl text-bmq-ivory">
                   $300.000 <span className="text-xl text-bmq-ivory/50 font-sans tracking-widest">+ IVA</span>
                 </p>
@@ -452,7 +452,7 @@ export function CoberturasBasica() {
                 <h3 className="text-[14px] tracking-[0.1em] font-medium uppercase text-bmq-ivory mb-8 leading-loose min-h-[60px]">
                   PROCEDIMIENTOS ESTÉTICOS /<br />ÁCIDO HIALURÓNICO
                 </h3>
-                <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-gold block mb-2">VALOR DE COBERTURA</span>
+                <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-blue block mb-2">VALOR DE COBERTURA</span>
                 <p className="font-serif text-4xl text-bmq-ivory">
                   $100.000 <span className="text-xl text-bmq-ivory/50 font-sans tracking-widest">+ IVA</span>
                 </p>
@@ -517,7 +517,7 @@ export function CoberturasBasica() {
       <section className="py-24 lg:py-32 bg-bmq-ivory text-bmq-black border-t border-bmq-black/5">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="max-w-3xl mx-auto border border-bmq-black/10 p-10 md:p-16">
-            <h3 className="font-serif text-3xl text-bmq-black mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
+            <h3 className="font-serif text-3xl text-bmq-blue mb-2">BMQ <span className="inline-block ml-2 text-[0.55em] font-light tracking-wide opacity-80 whitespace-nowrap">(Básica)</span></h3>
             <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-charcoal/50 block mb-2">COBERTURA BÁSICA</span>
             <span className="text-[10px] tracking-[0.2em] uppercase text-bmq-blue font-medium block mb-10">PROTECCIÓN JURÍDICA</span>
             

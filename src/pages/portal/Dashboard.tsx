@@ -30,7 +30,7 @@ export function Dashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
         <div className="bg-bmq-charcoal border border-white/5 p-8 flex flex-col">
-          <ShieldCheck size={24} className="text-bmq-blue mb-6" />
+          <ShieldCheck size={24} className="text-bmq-gold mb-6" />
           <span className="text-[0.65rem] tracking-[0.2em] uppercase text-bmq-ivory/50 block mb-2">Estado</span>
           <span className="font-serif text-2xl text-bmq-ivory">Activo</span>
         </div>

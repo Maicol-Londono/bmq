@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Outlet, Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { LOGO_URL } from '../seo/routes';
 import { LogOut, FileText, PlusCircle, User, ChevronDown } from 'lucide-react';
 
 export function PortalLayout() {
@@ -42,9 +43,15 @@ export function PortalLayout() {
       {/* Sidebar */}
       <aside className="w-full md:w-64 lg:w-80 bg-bmq-charcoal border-r border-white/5 flex flex-col md:min-h-screen shrink-0">
         <div className="p-8 border-b border-white/5">
-          <Link to="/portal" className="flex flex-col group w-fit">
-            <span className="font-serif text-2xl font-semibold tracking-wider text-bmq-ivory group-hover:text-bmq-gold transition-colors duration-300">BMQ</span>
-            <span className="text-[0.5rem] tracking-[0.2em] text-bmq-ivory/60 mt-1">PORTAL MÉDICO</span>
+          <Link to="/portal" className="flex flex-col items-center group w-fit mx-auto">
+            <img
+              src={LOGO_URL}
+              alt="BMQ - Blindaje Médico Quirúrgico"
+              width={1536}
+              height={1024}
+              className="w-36 md:w-44 h-auto transition-opacity duration-300 group-hover:opacity-80"
+            />
+            <span className="text-[0.5rem] tracking-[0.2em] text-bmq-ivory/60 -mt-3">PORTAL MÉDICO</span>
           </Link>
         </div>
         
@@ -92,7 +99,7 @@ export function PortalLayout() {
         </div>
 
         <nav className="flex-1 p-6 space-y-2">
-          <Link to="/portal/solicitar-poliza" className={`flex items-center px-4 py-3 text-sm tracking-wider transition-colors ${location.pathname.includes('/solicitar-poliza') ? 'bg-bmq-blue/10 text-bmq-blue' : 'text-bmq-ivory/60 hover:bg-white/5 hover:text-bmq-ivory'}`}>
+          <Link to="/portal/solicitar-poliza" className={`flex items-center px-4 py-3 text-sm tracking-wider transition-colors ${location.pathname.includes('/solicitar-poliza') ? 'bg-bmq-gold/10 text-bmq-gold' : 'text-bmq-ivory/60 hover:bg-white/5 hover:text-bmq-ivory'}`}>
             <PlusCircle size={16} className="mr-4" />
             NUEVA PÓLIZA
           </Link>
