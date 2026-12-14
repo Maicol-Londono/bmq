@@ -1,11 +1,90 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
+
+interface NavLeaf {
+  name: string;
+  href: string;
+}
+interface NavGroup {
+  name: string;
+  items: NavLeaf[];
+}
+type NavItem = NavLeaf | NavGroup;
+
+/** Opción del menú con submenú desplegable (escritorio). Se abre con el cursor, con clic o con el teclado. */
+function NavDropdown({ group, pathname }: { group: NavGroup; pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const active = group.items.some((item) => item.href === pathname);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+        className={`flex items-center gap-1.5 whitespace-nowrap text-[0.65rem] tracking-[0.15em] font-medium transition-colors duration-300 relative ${
+          active || open ? 'text-bmq-gold' : 'text-bmq-ivory/70 hover:text-bmq-ivory'
+        }`}
+      >
+        {group.name}
+        <ChevronDown size={12} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+        <span className={`absolute -bottom-1 left-0 h-[1px] bg-bmq-gold transition-all duration-300 ${active || open ? 'w-full' : 'w-0'}`}></span>
+      </button>
+      {open && (
+        <div className="absolute left-1/2 top-full -translate-x-1/2 pt-5">
+          <ul className="min-w-[14rem] list-none m-0 p-0 py-2 bg-bmq-charcoal border border-white/10 shadow-2xl">
+            {group.items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  to={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`block px-5 py-3 text-[0.65rem] tracking-[0.15em] font-medium uppercase transition-colors duration-300 ${
+                    pathname === item.href ? 'text-bmq-gold' : 'text-bmq-ivory/70 hover:text-bmq-ivory hover:bg-white/5'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileDataOpen, setMobileDataOpen] = useState(false);
   const { pathname } = useLocation();
   const prefersReducedMotion = useReducedMotion();
 
@@ -21,14 +100,20 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [pathname]); // Also re-evaluate when path changes
 
-  const navLinks = [
+  const navLinks: NavItem[] = [
     { name: 'INICIO', href: '/' },
     { name: 'PROTECCIÓN', href: '/proteccion' },
     { name: 'COBERTURAS', href: '/coberturas' },
     { name: 'PROCEDIMIENTOS', href: '/procedimientos' },
     { name: 'NOSOTROS', href: '/nosotros' },
     { name: 'CONTACTO', href: '/contacto' },
-    { name: 'POLÍTICA DE DATOS', href: '/politica-de-tratamiento-de-datos' },
+    {
+      name: 'POLÍTICA DE DATOS',
+      items: [
+        { name: 'Política de datos', href: '/politica-de-tratamiento-de-datos' },
+        { name: 'Aviso de privacidad', href: '/aviso-de-privacidad' },
+      ],
+    },
   ];
 
   return (
@@ -52,7 +137,9 @@ export function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden xl:flex items-center space-x-8">
-          {navLinks.map((link) => (
+          {navLinks.map((link) => 'items' in link ? (
+            <NavDropdown key={link.name} group={link} pathname={pathname} />
+          ) : (
             <Link 
               key={link.name} 
               to={link.href}
@@ -96,7 +183,37 @@ export function Header() {
             className="absolute top-full left-0 right-0 bg-bmq-charcoal border-b border-white/5 py-6 px-6 shadow-2xl xl:hidden"
           >
             <nav className="flex flex-col space-y-6">
-              {navLinks.map((link) => (
+              {navLinks.map((link) => 'items' in link ? (
+                <div key={link.name}>
+                  <button
+                    type="button"
+                    aria-expanded={mobileDataOpen}
+                    onClick={() => setMobileDataOpen((o) => !o)}
+                    className={`flex items-center gap-2 text-sm tracking-widest transition-colors duration-300 ${
+                      link.items.some((item) => item.href === pathname) ? 'text-bmq-gold' : 'text-bmq-ivory/80 hover:text-bmq-ivory'
+                    }`}
+                  >
+                    {link.name}
+                    <ChevronDown size={14} className={`transition-transform duration-300 ${mobileDataOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {mobileDataOpen && (
+                    <div className="mt-5 ml-1 pl-4 border-l border-white/10 flex flex-col space-y-5">
+                      {link.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          to={item.href}
+                          className={`text-sm tracking-widest uppercase transition-all duration-300 ${
+                            pathname === item.href ? 'text-bmq-gold' : 'text-bmq-ivory/80 hover:text-bmq-ivory hover:pl-2'
+                          }`}
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          {item.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
                 <Link 
                   key={link.name} 
                   to={link.href}
