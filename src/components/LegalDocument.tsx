@@ -10,7 +10,7 @@ function Block({ block }: { block: LegalBlock }) {
       return <h3 className="font-serif text-2xl md:text-[1.7rem] leading-snug text-bmq-black mt-12 mb-5">{block.text}</h3>;
     case 'note':
       return (
-        <p className="text-[17px] md:text-[18px] leading-8 text-bmq-black border-l-2 border-bmq-gold pl-5 my-8">
+        <p className="text-[17px] md:text-[18px] leading-8 text-bmq-black border-l-2 border-bmq-gold pl-5 my-8 text-justify hyphens-auto">
           {block.text}
         </p>
       );
@@ -20,7 +20,7 @@ function Block({ block }: { block: LegalBlock }) {
           {block.items.map((item) => (
             <li key={item.label} className="grid grid-cols-[2.25rem_1fr] md:grid-cols-[2.75rem_1fr] gap-x-2 text-[17px] md:text-[18px] leading-8 text-bmq-black/85">
               <span className="font-medium text-bmq-gold">{item.label}</span>
-              <span>
+              <span className="text-justify hyphens-auto">
                 {item.term && <strong className="font-semibold text-bmq-black">{item.term}: </strong>}
                 {item.text}
               </span>
@@ -54,9 +54,16 @@ function Block({ block }: { block: LegalBlock }) {
         </dl>
       );
     default:
-      return <p className="text-[17px] md:text-[18px] leading-8 text-bmq-black/85 my-6">{block.text}</p>;
+      return (
+        <p className="text-[17px] md:text-[18px] leading-8 text-bmq-black/85 my-6 text-justify hyphens-auto">
+          {block.lead && <strong className="font-semibold text-bmq-black">{block.lead} </strong>}
+          {block.text}
+        </p>
+      );
   }
 }
+
+const PRINT_LOGO = '/images/logos/BMQ_dorado.png';
 
 const PRINT_CSS = `
 @media print {
@@ -71,8 +78,8 @@ const PRINT_CSS = `
   .print-doc .print-title { text-align: center; font-weight: bold; text-decoration: underline; font-size: 13pt; margin: 14pt 0 18pt; }
   .print-doc .print-form { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; text-align: left; }
   .print-doc .print-form td { border: 1px solid #000; padding: 8pt; height: 34pt; width: 50%; vertical-align: top; font-size: 10pt; }
-  .print-doc .print-brand { display: block; height: 80pt; width: auto; margin: 0 auto; }
-  .print-watermark { position: fixed; top: 50%; left: 50%; width: 9cm; transform: translate(-50%, -50%); opacity: 0.12; z-index: 1; pointer-events: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-doc .print-brand { display: block; height: 120pt; width: auto; margin: 0 auto 6pt; }
+  .print-watermark { position: fixed; top: 50%; left: 50%; width: 12cm; transform: translate(-50%, -50%); opacity: 0.2; z-index: 1; pointer-events: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 `;
 
@@ -80,8 +87,8 @@ const PRINT_CSS = `
 function PrintDocument({ doc }: { doc: LegalDocumentContent }) {
   return (
     <div className="hidden print:block print-doc">
-      <img src="/images/logos/BMQ_dorado.png" alt="" aria-hidden="true" className="print-watermark" />
-      <img src="/images/logos/BMQ_dorado.png" alt="Blindaje Médico Quirúrgico" className="print-brand" />
+      <img src={PRINT_LOGO} alt="" aria-hidden="true" className="print-watermark" />
+      <img src={PRINT_LOGO} alt="Blindaje Médico Quirúrgico" className="print-brand" />
       <p className="print-title">{doc.title.toUpperCase()}</p>
       <p>{doc.intro}</p>
       {doc.sections.map((s) => {
@@ -92,7 +99,7 @@ function PrintDocument({ doc }: { doc: LegalDocumentContent }) {
         return (
           <div key={s.id}>
             <p>
-              <span className="print-h">{heading}</span> {inline ? first.text : null}
+              <span className="print-h">{heading}</span> {inline ? <>{first.lead && <strong>{first.lead} </strong>}{first.text}</> : null}
             </p>
             {rest.map((b, i) => {
               if (b.type === 'list')
@@ -125,7 +132,12 @@ function PrintDocument({ doc }: { doc: LegalDocumentContent }) {
                   </table>
                 );
               if (b.type === 'h3') return <p key={i} className="print-h3">{b.text}</p>;
-              return <p key={i}>{b.text}</p>;
+              return (
+                <p key={i}>
+                  {b.type === 'p' && b.lead && <strong>{b.lead} </strong>}
+                  {b.text}
+                </p>
+              );
             })}
           </div>
         );
@@ -142,6 +154,13 @@ function PrintDocument({ doc }: { doc: LegalDocumentContent }) {
 export function LegalDocument({ doc }: { doc: LegalDocumentContent }) {
   const [active, setActive] = useState<string>(doc.sections[0].id);
   const [printing, setPrinting] = useState(false);
+
+  // Precarga el logo para que ya esté disponible cuando se monte la versión de impresión.
+  useEffect(() => {
+    const logo = new Image();
+    logo.src = PRINT_LOGO;
+    logo.decode?.().catch(() => {});
+  }, []);
 
   // La versión de impresión solo existe en el DOM mientras se imprime (también con Ctrl+P).
   useEffect(() => {
@@ -261,7 +280,7 @@ export function LegalDocument({ doc }: { doc: LegalDocumentContent }) {
 
               {/* Contenido legal */}
               <article className="max-w-3xl">
-                <p className="text-[17px] md:text-[18px] leading-8 text-bmq-black/85 mb-4">{doc.intro}</p>
+                <p className="text-[17px] md:text-[18px] leading-8 text-bmq-black/85 mb-4 text-justify hyphens-auto">{doc.intro}</p>
 
                 {doc.sections.map((s) => (
                   <section key={s.id} id={s.id} aria-labelledby={`${s.id}-titulo`} className="scroll-mt-28 pt-12 mt-12 border-t border-bmq-black/10 first-of-type:mt-8">

@@ -114,8 +114,8 @@ export const PUBLIC_ROUTES: RouteSeo[] = [
     priority: 0.3,
   },
   {
-    // Contiene datos del responsable aún por confirmar (razón social y NIT): no se indexa hasta completarlos.
-    // Al confirmarlos, poner indexable en true para que entre al sitemap con su canonical.
+    // El texto (docs/politicas/AVISO_DE_PRIVACIDAD_BMQ.docx) ya incluye razón social y NIT. Se mantiene sin indexar
+    // hasta decidir el correo oficial de contacto; luego poner indexable en true para que entre al sitemap con su canonical.
     path: '/aviso-de-privacidad',
     title: 'Aviso de Privacidad | BMQ',
     description:

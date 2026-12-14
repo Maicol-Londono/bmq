@@ -2,15 +2,16 @@ import type { LegalDocumentContent } from './legalTypes.ts';
 
 // Aviso de privacidad y autorización expresa de BMQ, adaptado del modelo de otra compañía (Plan Médico y Quirúrgico SAS).
 // Reglas de la adaptación:
-//  - Datos de contacto de BMQ tomados de BUSINESS_RULES.md §5 y /contacto. NO se copiaron del modelo: razón social, NIT,
-//    correo, teléfono, dirección ni la página web.
+//  - Datos de contacto de BMQ tomados de BUSINESS_RULES.md §5 y /contacto. NO se copiaron del modelo: correo, teléfono,
+//    dirección ni la página web.
+//  - Razón social y NIT confirmados con el registro mercantil (RUES) y con docs/politicas/*.docx: BLINDAJE MÉDICO
+//    QUIRÚRGICO S.A.S., NIT 900.887.230-9.
 //  - Se omitió lo que es propio del modelo y no está documentado para BMQ: "funciones públicas delegadas por el Estado",
 //    "actividad privada y gremial" y la finalidad f) (Código de Comercio, art. 10 del Decreto 898 de 2002).
 //  - Las medidas de seguridad se describen como "técnicas, humanas y administrativas", igual que la Política de BMQ.
 //  - Erratas corregidas: "Leído la anterior" -> "Leído lo anterior"; tildes (trámites, explícita, recogerá).
 //
 // PENDIENTE de confirmar por el responsable del negocio / asesor legal:
-//  - Razón social y NIT (marcados como `pending`).
 //  - Canal y procedimiento para entregar el formato firmado (el modelo no lo indicaba y no se inventó).
 //  - Si este formato se usa con los formularios de contacto y de solicitud de cobertura de BMQ.
 //  - Si el cierre "Declaro que soy el titular de la información reportada en este formulario" aplica a BMQ.
@@ -47,8 +48,8 @@ export const AUTORIZACION_TRATAMIENTO_DATOS: LegalDocumentContent = {
           type: 'facts',
           items: [
             { label: 'Responsable', value: 'Blindaje Médico Quirúrgico (BMQ)' },
-            { label: 'Razón social', value: 'Pendiente de confirmar', pending: true },
-            { label: 'NIT', value: 'Pendiente de confirmar', pending: true },
+            { label: 'Razón social', value: 'BLINDAJE MÉDICO QUIRÚRGICO S.A.S.' },
+            { label: 'NIT', value: '900.887.230-9' },
             { label: 'Domicilio', value: 'Carrera 43 # 5A – 113, Oficina 702, Edificio One Plaza, Medellín, Colombia' },
             { label: 'Teléfono', value: '+57 301 654 6268' },
             { label: 'Correo electrónico', value: 'contacto@blindajemedicoquirurgico.com' },

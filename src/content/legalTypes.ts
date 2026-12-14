@@ -2,7 +2,8 @@
 // Este archivo no debe importar nada de React ni del DOM: lo consume también vite.config.ts.
 
 export type LegalBlock =
-  | { type: 'p'; text: string }
+  // `lead` es un encabezado en negrita que abre el párrafo (p. ej. "Modo de obtener la autorización.").
+  | { type: 'p'; text: string; lead?: string }
   | { type: 'note'; text: string }
   | { type: 'h3'; text: string }
   | { type: 'list'; items: { label: string; term?: string; text: string }[] }

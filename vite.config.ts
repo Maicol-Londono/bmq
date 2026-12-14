@@ -63,7 +63,7 @@ function legalBlockHtml(b: LegalBlock): string {
   if (b.type === 'facts') {
     return `<ul>${b.items.map((i) => `<li><strong>${escapeText(i.label)}:</strong> ${escapeText(i.value)}</li>`).join('')}</ul>`
   }
-  return `<p>${escapeText(b.text)}</p>`
+  return `<p>${b.type === 'p' && b.lead ? `<strong>${escapeText(b.lead)}</strong> ` : ''}${escapeText(b.text)}</p>`
 }
 
 // Texto legal completo en el HTML inicial para quien no ejecute JavaScript.
