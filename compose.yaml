@@ -7,6 +7,8 @@ services:
       dockerfile: Dockerfile
       args:
         VITE_API_BASE_URL: https://wellezyhub.com/api/bmq/v1
+        # UAT: SEO con su propio dominio y robots.txt sin indexación.
+        VITE_SITE_URL: https://bmq.wellezyhub.com
 
     restart: unless-stopped
     init: true

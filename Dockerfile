@@ -10,6 +10,10 @@ COPY . .
 ARG VITE_API_BASE_URL
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 
+# Dominio para canonical, sitemap y robots. Vacío = dominio oficial (producción).
+ARG VITE_SITE_URL=
+ENV VITE_SITE_URL=${VITE_SITE_URL}
+
 RUN test -n "$VITE_API_BASE_URL" && npm run build
 
 FROM nginx:alpine AS runtime

@@ -16,7 +16,8 @@ import type { LegalDocumentContent } from './legalTypes.ts';
 //  - Si este formato se usa con los formularios de contacto y de solicitud de cobertura de BMQ.
 //  - Si el cierre "Declaro que soy el titular de la información reportada en este formulario" aplica a BMQ.
 
-const SITE = 'https://bmq.wellezyhub.com';
+// Texto legal: siempre el dominio oficial, sin importar el entorno donde se publique.
+const SITE = 'https://blindajemedicoquirurgico.com';
 
 export const AUTORIZACION_TRATAMIENTO_DATOS: LegalDocumentContent = {
   path: '/autorizacion-tratamiento-datos',

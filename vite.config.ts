@@ -10,6 +10,7 @@ import {
   PUBLIC_ROUTES,
   SITE_NAME,
   SITE_URL,
+  IS_OFFICIAL_SITE,
   absoluteUrl,
   canonicalFor,
   jsonLdFor,
@@ -141,7 +142,10 @@ function seoPlugin(): Plugin {
 
       writeFileSync(
         join(outDir, 'robots.txt'),
-        `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+        IS_OFFICIAL_SITE
+          ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+          : // Entorno no oficial (UAT): no indexar.
+            `User-agent: *\nDisallow: /\n`,
       )
     },
   }

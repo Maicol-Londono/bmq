@@ -117,7 +117,7 @@ export const AVISO_PRIVACIDAD: LegalDocumentContent = {
       "blocks": [
         {
           "type": "p",
-          "text": "La Política de Tratamiento de Datos Personales, que contiene el detalle de las finalidades, los procedimientos y los términos de conservación, puede consultarse de manera permanente en bmq.wellezyhub.com/politica-de-tratamiento-de-datos."
+          "text": "La Política de Tratamiento de Datos Personales, que contiene el detalle de las finalidades, los procedimientos y los términos de conservación, puede consultarse de manera permanente en blindajemedicoquirurgico.com/politica-de-tratamiento-de-datos."
         },
         {
           "type": "p",

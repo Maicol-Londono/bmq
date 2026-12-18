@@ -3,7 +3,15 @@
 //  - vite.config.ts            -> genera HTML por ruta, sitemap.xml y robots.txt en el build
 // Este archivo no debe importar nada de React ni del DOM.
 
-export const SITE_URL = 'https://bmq.wellezyhub.com';
+// Dominio oficial de producción. UAT construye con VITE_SITE_URL=https://bmq.wellezyhub.com
+// (build-arg en compose.yaml) para que canonical, sitemap y robots apunten a su propio dominio.
+// Se lee de import.meta.env (navegador) o de process.env (vite.config.ts en Node).
+export const OFFICIAL_SITE_URL = 'https://blindajemedicoquirurgico.com';
+const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+const nodeEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+export const SITE_URL = (viteEnv?.VITE_SITE_URL || nodeEnv?.VITE_SITE_URL || OFFICIAL_SITE_URL).replace(/\/+$/, '');
+/** false en UAT u otros entornos: robots.txt bloquea la indexación. */
+export const IS_OFFICIAL_SITE = SITE_URL === OFFICIAL_SITE_URL;
 export const SITE_NAME = 'Blindaje Médico Quirúrgico';
 export const SITE_SHORT_NAME = 'BMQ';
 export const DEFAULT_OG_IMAGE = '/images/pages/home/home_cinematic.png';
